@@ -1724,10 +1724,10 @@ function vChat(){
     `<div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column">
       <div class="msgs" style="padding-bottom:44px">${empty||'<div style="flex:1;min-height:2px"></div>'}${bubbles}</div>
       <div style="position:absolute;left:8px;right:8px;bottom:6px;z-index:4;display:flex;align-items:center;gap:6px;pointer-events:none">
-        <div style="flex:1;height:32px;border-radius:999px;background:var(--s1);display:flex;align-items:center;padding:0 12px;cursor:text;pointer-events:auto" data-act="go:compose">
+        <div style="flex:1;height:32px;border-radius:999px;background:var(--s1);border:1px solid var(--bd1);display:flex;align-items:center;padding:0 12px;cursor:text;pointer-events:auto" data-act="go:compose">
           <span style="color:var(--t3)">Tap to type…</span></div>
         <div style="width:32px;height:32px;border-radius:999px;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;pointer-events:auto" data-act="go:compose">
-          <i class="fas fa-arrow-up" style="--icon-size:13;--pixel-font:MeshPixel14;font-size:14px;color:var(--ink-bg)"></i></div>
+          <i class="fas fa-arrow-up" style="--icon-size:13;--pixel-font:MeshPixel14;font-size:14px;color:var(--on-lime)"></i></div>
       </div>
     </div>` + tabbar('chat');
 }
