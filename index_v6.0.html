@@ -315,26 +315,38 @@ License: GPL-2+
   --in:#1B6FA8;--paper:#FFFFFF;--map:#F4F6F0;
 }
 
-/* Theme 3: Purple Bento (Pantone 2083 C #985FC7 · RGB565: 0x9AFB) */
+/* Theme 3: Electric Violet Dark Bento (#8E60FF + #0A0A0A + #1A1A1A) */
 :root[data-theme="purple"], .screen[data-theme="purple"]{
-  --bg:#ECE8F3;--bg-bar:#171220;--s1:#FFFFFF;--s2:#E2DCEB;--s3:#CFC6DC;
-  --ink-bg:#171220;--ink-s2:#251E33;--ink-bd:#3B3150;
-  --ln:#D9D1E5;--bd1:#BEB4CF;--bd2:#8E80A6;
-  --t1:#171220;--t2:#4E465E;--t3:#736A85;
-  --inv-t1:#FBF9FF;--inv-t2:#ACA1C2;
-  --lime:#985FC7;--on-lime:#FFFFFF;--on-lime-sub:#EFE5FA;--on-lime-muted:#B88CE0;
-  --ac:#6E389E;--lime-bg:#EFE5FA;--lime-bd:#B98DE0;
-  --ok:#6E389E;--ok-inv:#CFA3F5;
-  --wa:#B86B00;--wa-inv:#FFC24D;--wa-bg:#FFF3D6;--wa-bd:#E5B95C;
-  --er:#E8455C;--er-bg:#FDE6EA;--er-bd:#F2A3B0;--er-tx:#A81E34;
-  --in:#3B6FD8;--paper:#FFFFFF;--map:#F2EFF7;
+  --bg:#0A0A0A;--bg-bar:#141414;--s1:#1A1A1A;--s2:#262626;--s3:#333338;
+  --ink-bg:#1F1F24;--ink-s2:#2A2A32;--ink-bd:#3A3A45;
+  --ln:#26262C;--bd1:#35353E;--bd2:#52505E;
+  --t1:#FFFFFF;--t2:#B3AFC2;--t3:#858096;
+  --inv-t1:#FFFFFF;--inv-t2:#A9A4B8;
+  --lime:#8E60FF;--on-lime:#FFFFFF;--on-lime-sub:#E6DAFF;--on-lime-muted:#6D42D9;
+  --ac:#A985FF;--lime-bg:#241A3D;--lime-bd:#5F3DC4;
+  --ok:#A985FF;--ok-inv:#B799FF;
+  --wa:#FFC24D;--wa-inv:#FFC24D;--wa-bg:#2D220D;--wa-bd:#6B4F19;
+  --er:#FF5468;--er-bg:#341319;--er-bd:#7A2535;--er-tx:#FFB3BE;
+  --in:#6EC2F5;--paper:#1A1A1A;--map:#18171F;
 }
+:root[data-theme="purple"] .screen .tab, .screen[data-theme="purple"] .tab{background:#141414;box-shadow:inset 0 0 0 1px #28282E}
+:root[data-theme="purple"] .screen .boot, .screen[data-theme="purple"] .boot,
+:root[data-theme="purple"] .screen .lock, .screen[data-theme="purple"] .lock,
+:root[data-theme="purple"] .screen .term, .screen[data-theme="purple"] .term{background:#050507!important}
+:root[data-theme="purple"] .screen .tgl:not(.off), .screen[data-theme="purple"] .tgl:not(.off){background:#0A0A0A;box-shadow:inset 0 0 0 1px #3A3647}
+:root[data-theme="purple"] .screen .track .fill, .screen[data-theme="purple"] .track .fill,
+:root[data-theme="purple"] .screen .timeout-rail b, .screen[data-theme="purple"] .timeout-rail b{background:#0A0A0A}
+:root[data-theme="purple"] .screen .road-h, .screen[data-theme="purple"] .road-h,
+:root[data-theme="purple"] .screen .road-v, .screen[data-theme="purple"] .road-v{background:#2C2A36}
+:root[data-theme="purple"] .screen .tile.empty, .screen[data-theme="purple"] .tile.empty{background:rgba(255,255,255,.04)}
+:root[data-theme="purple"] .screen .bub.mine, .screen[data-theme="purple"] .bub.mine{background:#241A3D}
+:root[data-theme="purple"] .screen .hstats, .screen[data-theme="purple"] .hstats{background:#0A0A0A}
 :root[data-theme="purple"] .screen .hrow i, .screen[data-theme="purple"] .hrow i,
 :root[data-theme="purple"] .screen .fbtn, .screen[data-theme="purple"] .fbtn,
 :root[data-theme="purple"] .screen .mzoom2>div, .screen[data-theme="purple"] .mzoom2>div,
 :root[data-theme="purple"] .screen .snack i, .screen[data-theme="purple"] .snack i,
-:root[data-theme="purple"] .screen .term .p, .screen[data-theme="purple"] .term .p{color:#CFA3F5}
-:root[data-theme="purple"] .screen .lnk, .screen[data-theme="purple"] .lnk{background:repeating-linear-gradient(90deg,#6E389E 0 4px,transparent 4px 8px)}
+:root[data-theme="purple"] .screen .term .p, .screen[data-theme="purple"] .term .p{color:#B594FF}
+:root[data-theme="purple"] .screen .lnk, .screen[data-theme="purple"] .lnk{background:repeating-linear-gradient(90deg,#8E60FF 0 4px,transparent 4px 8px)}
 
 /* Theme 4: Cool Gray 2U Bento (PANTONE Cool Gray 2U #CACAC8 · RGB565: 0xCE59) */
 :root[data-theme="gray"], .screen[data-theme="gray"]{
@@ -907,7 +919,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
       <button class="theme-chip on" data-theme="sage"><i style="background:#B8BEB0"></i>原版</button>
       <button class="theme-chip" data-theme="dark"><i style="background:#171C13"></i>深色</button>
       <button class="theme-chip" data-theme="light"><i style="background:#EDF0E9"></i>浅色</button>
-      <button class="theme-chip" data-theme="purple"><i style="background:#985FC7"></i>紫</button>
+      <button class="theme-chip" data-theme="purple"><i style="background:#8E60FF"></i>紫</button>
       <button class="theme-chip" data-theme="gray"><i style="background:#CACAC8"></i>浅灰</button>
     </div>
 
