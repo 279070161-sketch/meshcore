@@ -741,6 +741,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .adv-rail b{display:block;width:var(--position);height:100%;border-radius:var(--r-pill);background:var(--ink-bg)}
 .adv-ticks{top:9px}
 .adv-ticks b{position:absolute;width:6px;height:6px;border-radius:3px;background:var(--bd2);transform:translateX(-50%)}
+.adv-ticks b.passed{background:#FFFFFF}
 .adv-scale{top:23px;line-height:16px;color:var(--t2)}
 .adv-scale span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
 .adv-scale .on{color:var(--t1)}
@@ -1583,7 +1584,7 @@ function vAdvert(){
               <span id="advValue" style="background:${A.auto?'var(--ink-bg)':'var(--s2)'};color:${A.auto?'var(--lime)':'var(--t2)'};padding:1px 7px;border-radius:999px;line-height:16px">${advertIntervalLabel(minutes)}</span></div>
             <div class="adv-steps" style="--position:${index/(ADVERT_INT.length-1)*100}%">
               <div class="adv-rail" aria-hidden="true"><b></b></div>
-              <div class="adv-ticks" aria-hidden="true">${ADVERT_INT.map((_,i)=>`<b style="left:${i/(ADVERT_INT.length-1)*100}%"></b>`).join('')}</div>
+              <div class="adv-ticks" aria-hidden="true">${ADVERT_INT.map((_,i)=>`<b class="${i<=index?'passed':''}" style="left:${i/(ADVERT_INT.length-1)*100}%"></b>`).join('')}</div>
               <input class="step-input" id="advTrack" type="range" min="0" max="${ADVERT_INT.length-1}" step="1" value="${index}"
                 aria-label="Advert interval" aria-valuetext="${advertIntervalLabel(minutes)}" ${A.auto?'':'disabled'}>
               <div class="adv-scale" aria-hidden="true">${ADVERT_INT.map((step,i)=>
@@ -4112,6 +4113,7 @@ function bindAdv(){
   if(!slider) return;
   const track=slider.closest('.adv-steps');
   const labels=track.querySelectorAll('.adv-scale span');
+  const ticks=track.querySelectorAll('.adv-ticks b');
   slider.addEventListener('input',()=>{
     const index=slider.valueAsNumber;
     const minutes=ADVERT_INT[index];
@@ -4122,6 +4124,7 @@ function bindAdv(){
     slider.setAttribute('aria-valuetext',text);
     track.style.setProperty('--position',index/(ADVERT_INT.length-1)*100+'%');
     labels.forEach((label,i)=>label.classList.toggle('on',i===index));
+    ticks.forEach((tick,i)=>tick.classList.toggle('passed',i<=index));
     updatePixelLabel('advValue',text);
     updatePixelLabel('advNext',advertNext());
     alignPixelText();
