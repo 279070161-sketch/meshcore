@@ -1,1422 +1,1552 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeshCore v5.1 · 全部界面平铺总览</title>
-<style id="gallery-base-style">
-:root {
-  --g-bg: #10130B;
-  --g-panel: #15190F;
-  --g-card: #181D12;
-  --g-border: #262E1B;
-  --g-text: #EDF2E2;
-  --g-muted: #8E987A;
-  --g-lime: #C3F04B;
-  --g-k: 1;
-}
-* { box-sizing: border-box; }
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--g-bg) !important;
-  color: var(--g-text) !important;
-  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important;
-  font-weight: 400 !important;
-  -webkit-font-smoothing: antialiased;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeshCore v5.1 · 全部界面平铺总览</title>
+  <style id="gallery-base-style">
+    :root {
+      --g-bg: #10130B;
+      --g-panel: #15190F;
+      --g-card: #181D12;
+      --g-border: #262E1B;
+      --g-text: #EDF2E2;
+      --g-muted: #8E987A;
+      --g-lime: #C3F04B;
+      --g-k: 1;
+    }
 
-/* Sticky Top Header */
-.g-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(14, 17, 10, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--g-border);
-  padding: 12px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.g-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  justify-content: space-between;
-}
-.g-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.g-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--g-lime);
-  box-shadow: 0 0 10px rgba(195, 240, 75, 0.55);
-  flex: none;
-}
-.g-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #F4F6EC;
-  margin: 0;
-}
-.g-count {
-  font-size: 12px;
-  color: var(--g-muted);
-  background: #1D2315;
-  border: 1px solid var(--g-border);
-  padding: 2px 8px;
-  border-radius: 999px;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-.g-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.g-search {
-  width: 220px;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 8px;
-  border: 1px solid #2E3721;
-  background: #0D1009;
-  color: var(--g-text);
-  font-size: 12px;
-  outline: none;
-}
-.g-search:focus {
-  border-color: var(--g-lime);
-}
-.g-seg {
-  display: inline-flex;
-  background: #0D1009;
-  border: 1px solid #2E3721;
-  border-radius: 8px;
-  padding: 2px;
-  gap: 2px;
-}
-.g-seg button {
-  height: 26px;
-  padding: 0 9px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--g-muted);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.g-seg button.active {
-  background: var(--g-lime);
-  color: #0A0C07;
-}
-.g-theme-seg {
-  display: inline-flex;
-  align-items: center;
-  background: #0D1009;
-  border: 1px solid #2E3721;
-  border-radius: 8px;
-  padding: 2px;
-  gap: 2px;
-}
-.g-theme-seg button {
-  height: 26px;
-  padding: 0 8px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--g-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-.g-theme-seg button i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  display: inline-block;
-  flex: none;
-}
-.g-theme-seg button:hover {
-  color: #EDF2E2;
-}
-.g-theme-seg button.active {
-  background: #232B19;
-  color: #F4F6EC;
-  box-shadow: inset 0 0 0 1px rgba(195, 240, 75, 0.55);
-}
-.g-btn {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid #2F3722;
-  background: #1A2013;
-  color: #DDE3CF;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.15s, border-color 0.15s;
-}
-.g-btn:hover {
-  background: #232B19;
-  border-color: #465332;
-}
-.g-btn.active {
-  background: rgba(195, 240, 75, 0.16);
-  border-color: var(--g-lime);
-  color: var(--g-lime);
-}
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--g-bg) !important;
+      color: var(--g-text) !important;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important;
+      font-weight: 400 !important;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* Category Pills */
-.g-cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.g-cat {
-  height: 28px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--g-border);
-  background: #14190E;
-  color: #B4BDA0;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.15s;
-}
-.g-cat:hover {
-  border-color: #44522F;
-  color: #EDF2E2;
-}
-.g-cat.active {
-  background: var(--g-lime);
-  border-color: var(--g-lime);
-  color: #0A0C07;
-}
-.g-cat span {
-  opacity: 0.72;
-  font-size: 11px;
-}
+    /* Sticky Top Header */
+    .g-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 17, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--g-border);
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-/* Main Content */
-.g-main {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.g-status {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--g-muted);
-  font-size: 14px;
-}
-.g-section {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.g-sec-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--g-border);
-}
-.g-sec-head h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #F4F6EC;
-}
-.g-sec-head .g-sec-sub {
-  font-size: 12px;
-  color: var(--g-muted);
-}
+    .g-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
 
-.g-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: flex-start;
-}
+    .g-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-/* Screen Card */
-.g-card {
-  background: var(--g-card);
-  border: 1px solid var(--g-border);
-  border-radius: 12px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
-}
-.g-card:hover {
-  border-color: #4D5E33;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-}
-.g-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: calc(320px * var(--g-k));
-}
-.g-card-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-.g-card-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #EDF2E2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.g-card-key {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 11px;
-  color: #93A07C;
-  background: #10140B;
-  border: 1px solid #262E1B;
-  padding: 1px 6px;
-  border-radius: 5px;
-  flex: none;
-}
-.g-card-open {
-  font-size: 11px;
-  color: var(--g-lime);
-  text-decoration: none;
-  flex: none;
-  opacity: 0.8;
-}
-.g-card-open:hover {
-  opacity: 1;
-  text-decoration: underline;
-}
+    .g-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--g-lime);
+      box-shadow: 0 0 10px rgba(195, 240, 75, 0.55);
+      flex: none;
+    }
 
-/* Screen Viewport Wrapper */
-.g-viewport {
-  width: calc(320px * var(--g-k));
-  height: calc(240px * var(--g-k));
-  background: #0A0C07;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 2px solid #2C3323;
-  position: relative;
-  cursor: pointer;
-}
-.g-viewport .screen {
-  --k: var(--g-k);
-  width: 320px !important;
-  height: 240px !important;
-  transform: scale(var(--g-k)) !important;
-  transform-origin: top left !important;
-  pointer-events: none;
-}
+    .g-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F4F6EC;
+      margin: 0;
+    }
 
-/* Interactive Lightbox Modal */
-.g-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(8, 10, 6, 0.82);
-  backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-.g-modal.open {
-  display: flex;
-}
-.g-modal-box {
-  background: #14180E;
-  border: 1px solid #354025;
-  border-radius: 14px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 96vw;
-  max-height: 94vh;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
-}
-.g-modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.g-modal-frame {
-  width: min(1020px, 90vw);
-  height: min(640px, 80vh);
-  border: 1px solid var(--g-border);
-  border-radius: 10px;
-  background: #0A0C07;
-}
+    .g-count {
+      font-size: 12px;
+      color: var(--g-muted);
+      background: #1D2315;
+      border: 1px solid var(--g-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
 
-/* Version Changelog Modal */
-.g-btn-accent {
-  background: rgba(195, 240, 75, 0.14);
-  border-color: rgba(195, 240, 75, 0.55);
-  color: var(--g-lime);
-}
-.g-btn-accent:hover {
-  background: rgba(195, 240, 75, 0.24);
-  border-color: var(--g-lime);
-}
-.cl-box {
-  width: min(940px, 92vw);
-  max-height: 88vh;
-  background: #13170E;
-  border: 1px solid #354025;
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.8);
-}
-.cl-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 18px;
-  background: #171D11;
-  border-bottom: 1px solid var(--g-border);
-  flex: none;
-}
-.cl-head-l {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.cl-head h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #F4F6EC;
-}
-.cl-tabs {
-  display: inline-flex;
-  background: #0D1009;
-  border: 1px solid #2E3721;
-  border-radius: 8px;
-  padding: 2px;
-  gap: 2px;
-}
-.cl-tabs button {
-  height: 28px;
-  padding: 0 11px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--g-muted);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.cl-tabs button.active {
-  background: var(--g-lime);
-  color: #0A0C07;
-}
-.cl-body {
-  padding: 18px 20px 24px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  color: #DCE3CE;
-  font-size: 13px;
-  line-height: 1.65;
-}
-.cl-pane {
-  display: none;
-  flex-direction: column;
-  gap: 18px;
-}
-.cl-pane.active {
-  display: flex;
-}
-.cl-hero {
-  background: #181E12;
-  border: 1px solid #2C361E;
-  border-radius: 10px;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.cl-hero-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.cl-badge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--g-lime);
-  color: #0A0C07;
-}
-.cl-badge.sub {
-  background: #232B19;
-  color: #C7D1B2;
-  border: 1px solid #384427;
-}
-.cl-hero h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #F4F6EC;
-}
-.cl-hero p {
-  margin: 0;
-  font-size: 12.5px;
-  color: #B4BDA0;
-}
-.cl-sec {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.cl-sec-title {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--g-lime);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid #242C19;
-}
-.cl-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-@media (max-width: 720px) {
-  .cl-grid { grid-template-columns: 1fr; }
-}
-.cl-card {
-  background: #0F130A;
-  border: 1px solid #232B19;
-  border-radius: 9px;
-  padding: 11px 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.cl-card h4 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: #F4F6EC;
-}
-.cl-card ul {
-  margin: 0;
-  padding-left: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
-  color: #B8C1A5;
-}
-.cl-card li b {
-  color: #ECF1DF;
-}
-.cl-swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.cl-sw {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: #0F130A;
-  border: 1px solid #252E1A;
-  border-radius: 7px;
-  padding: 5px 9px;
-  font-size: 11.5px;
-  color: #DCE3CE;
-}
-.cl-sw i {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  display: inline-block;
-  flex: none;
-}
-.cl-sw code {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 11px;
-  color: #93A07C;
-}
-.cl-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  background: #0F130A;
-  border: 1px solid #242C19;
-  border-radius: 9px;
-  overflow: hidden;
-}
-.cl-table th, .cl-table td {
-  text-align: left;
-  padding: 8px 10px;
-  border-bottom: 1px solid #1E2516;
-  vertical-align: top;
-}
-.cl-table th {
-  background: #171D11;
-  color: #F4F6EC;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.cl-table td {
-  color: #BDC6AA;
-}
-.cl-table td:first-child {
-  color: #EDF2E2;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.cl-table tr:last-child td {
-  border-bottom: none;
-}
-.cl-code {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 11px;
-  background: #1A2112;
-  color: #D5E89B;
-  padding: 1px 5px;
-  border-radius: 4px;
-}
+    .g-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-/* Hidden off-screen render source */
-#srcFrame {
-  position: fixed;
-  left: -9999px;
-  top: 0;
-  width: 960px;
-  height: 640px;
-  border: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-</style>
+    .g-search {
+      width: 220px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #2E3721;
+      background: #0D1009;
+      color: var(--g-text);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .g-search:focus {
+      border-color: var(--g-lime);
+    }
+
+    .g-seg {
+      display: inline-flex;
+      background: #0D1009;
+      border: 1px solid #2E3721;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .g-seg button {
+      height: 26px;
+      padding: 0 9px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--g-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .g-seg button.active {
+      background: var(--g-lime);
+      color: #0A0C07;
+    }
+
+    .g-theme-seg {
+      display: inline-flex;
+      align-items: center;
+      background: #0D1009;
+      border: 1px solid #2E3721;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .g-theme-seg button {
+      height: 26px;
+      padding: 0 8px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--g-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .g-theme-seg button i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: inline-block;
+      flex: none;
+    }
+
+    .g-theme-seg button:hover {
+      color: #EDF2E2;
+    }
+
+    .g-theme-seg button.active {
+      background: #232B19;
+      color: #F4F6EC;
+      box-shadow: inset 0 0 0 1px rgba(195, 240, 75, 0.55);
+    }
+
+    .g-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #2F3722;
+      background: #1A2013;
+      color: #DDE3CF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .g-btn:hover {
+      background: #232B19;
+      border-color: #465332;
+    }
+
+    .g-btn.active {
+      background: rgba(195, 240, 75, 0.16);
+      border-color: var(--g-lime);
+      color: var(--g-lime);
+    }
+
+    /* Category Pills */
+    .g-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .g-cat {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--g-border);
+      background: #14190E;
+      color: #B4BDA0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .g-cat:hover {
+      border-color: #44522F;
+      color: #EDF2E2;
+    }
+
+    .g-cat.active {
+      background: var(--g-lime);
+      border-color: var(--g-lime);
+      color: #0A0C07;
+    }
+
+    .g-cat span {
+      opacity: 0.72;
+      font-size: 11px;
+    }
+
+    /* Main Content */
+    .g-main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .g-status {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--g-muted);
+      font-size: 14px;
+    }
+
+    .g-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .g-sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--g-border);
+    }
+
+    .g-sec-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #F4F6EC;
+    }
+
+    .g-sec-head .g-sec-sub {
+      font-size: 12px;
+      color: var(--g-muted);
+    }
+
+    .g-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    /* Screen Card */
+    .g-card {
+      background: var(--g-card);
+      border: 1px solid var(--g-border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .g-card:hover {
+      border-color: #4D5E33;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .g-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: calc(320px * var(--g-k));
+    }
+
+    .g-card-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .g-card-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #EDF2E2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .g-card-key {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #93A07C;
+      background: #10140B;
+      border: 1px solid #262E1B;
+      padding: 1px 6px;
+      border-radius: 5px;
+      flex: none;
+    }
+
+    .g-card-open {
+      font-size: 11px;
+      color: var(--g-lime);
+      text-decoration: none;
+      flex: none;
+      opacity: 0.8;
+    }
+
+    .g-card-open:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* Screen Viewport Wrapper */
+    .g-viewport {
+      width: calc(320px * var(--g-k));
+      height: calc(240px * var(--g-k));
+      background: #0A0C07;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid #2C3323;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .g-viewport .screen {
+      --k: var(--g-k);
+      width: 320px !important;
+      height: 240px !important;
+      transform: scale(var(--g-k)) !important;
+      transform-origin: top left !important;
+      pointer-events: none;
+    }
+
+    /* Interactive Lightbox Modal */
+    .g-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 10, 6, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .g-modal.open {
+      display: flex;
+    }
+
+    .g-modal-box {
+      background: #14180E;
+      border: 1px solid #354025;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 96vw;
+      max-height: 94vh;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    .g-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .g-modal-frame {
+      width: min(1020px, 90vw);
+      height: min(640px, 80vh);
+      border: 1px solid var(--g-border);
+      border-radius: 10px;
+      background: #0A0C07;
+    }
+
+    /* Version Changelog Modal */
+    .g-btn-accent {
+      background: rgba(195, 240, 75, 0.14);
+      border-color: rgba(195, 240, 75, 0.55);
+      color: var(--g-lime);
+    }
+
+    .g-btn-accent:hover {
+      background: rgba(195, 240, 75, 0.24);
+      border-color: var(--g-lime);
+    }
+
+    .cl-box {
+      width: min(940px, 92vw);
+      max-height: 88vh;
+      background: #13170E;
+      border: 1px solid #354025;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.8);
+    }
+
+    .cl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #171D11;
+      border-bottom: 1px solid var(--g-border);
+      flex: none;
+    }
+
+    .cl-head-l {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cl-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #F4F6EC;
+    }
+
+    .cl-tabs {
+      display: inline-flex;
+      background: #0D1009;
+      border: 1px solid #2E3721;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .cl-tabs button {
+      height: 28px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--g-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cl-tabs button.active {
+      background: var(--g-lime);
+      color: #0A0C07;
+    }
+
+    .cl-body {
+      padding: 18px 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: #DCE3CE;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .cl-pane {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cl-pane.active {
+      display: flex;
+    }
+
+    .cl-hero {
+      background: #181E12;
+      border: 1px solid #2C361E;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cl-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cl-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--g-lime);
+      color: #0A0C07;
+    }
+
+    .cl-badge.sub {
+      background: #232B19;
+      color: #C7D1B2;
+      border: 1px solid #384427;
+    }
+
+    .cl-hero h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #F4F6EC;
+    }
+
+    .cl-hero p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #B4BDA0;
+    }
+
+    .cl-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cl-sec-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--g-lime);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #242C19;
+    }
+
+    .cl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .cl-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cl-card {
+      background: #0F130A;
+      border: 1px solid #232B19;
+      border-radius: 9px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cl-card h4 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #F4F6EC;
+    }
+
+    .cl-card ul {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: #B8C1A5;
+    }
+
+    .cl-card li b {
+      color: #ECF1DF;
+    }
+
+    .cl-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cl-sw {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #0F130A;
+      border: 1px solid #252E1A;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      color: #DCE3CE;
+    }
+
+    .cl-sw i {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-block;
+      flex: none;
+    }
+
+    .cl-sw code {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #93A07C;
+    }
+
+    .cl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #0F130A;
+      border: 1px solid #242C19;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .cl-table th,
+    .cl-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #1E2516;
+      vertical-align: top;
+    }
+
+    .cl-table th {
+      background: #171D11;
+      color: #F4F6EC;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cl-table td {
+      color: #BDC6AA;
+    }
+
+    .cl-table td:first-child {
+      color: #EDF2E2;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cl-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cl-code {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      background: #1A2112;
+      color: #D5E89B;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Hidden off-screen render source */
+    #srcFrame {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 960px;
+      height: 640px;
+      border: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
 </head>
+
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
-  <defs><filter id="pixel-ink" color-interpolation-filters="sRGB">
-    <feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
-  </filter></defs>
-</svg>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="pixel-ink" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncA type="discrete" tableValues="0 1" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
 
-<header class="g-header">
-  <div class="g-top">
-    <div class="g-brand">
-      <span class="g-dot"></span>
-      <h1 class="g-title" id="galleryTitle">MeshCore v6.0 · 全部界面平铺总览</h1>
-      <span class="g-count" id="countBadge">加载中...</span>
-    </div>
-    <div class="g-controls">
-      <div class="g-seg" id="verSeg" title="切换原型版本对比">
-        <button data-ver="v6.0" class="active">v6.0 Bento</button>
-        <button data-ver="v5.2">v5.2 暗色规范</button>
-        <button data-ver="v5.1">v5.1 原版</button>
-      </div>
-      <div class="g-theme-seg" id="themeSeg" title="切换 v6.0 配色方案（共 5 套）">
-        <button data-theme="sage" class="active"><i style="background:#B8BEB0"></i>原版</button>
-        <button data-theme="dark"><i style="background:#171C13"></i>深色</button>
-        <button data-theme="light"><i style="background:#F2F3F5"></i>中性浅色</button>
-        <button data-theme="purple"><i style="background:#8E60FF"></i>深紫</button>
-        <button data-theme="gray"><i style="background:#CACAC8"></i>浅灰 2U</button>
-      </div>
-      <button class="g-btn g-btn-accent" id="changelogBtn" title="查看 v6.0 与 v5.2 详细改进说明">v6.0 改进说明</button>
-      <input class="g-search" id="searchInput" type="search" placeholder="搜索界面名 / key（如 map, lora, 聊天）...">
-      <div class="g-seg" id="zoomSeg" title="切换预览缩放比例">
-        <button data-k="1" class="active">1×</button>
-        <button data-k="1.25">1.25×</button>
-        <button data-k="1.5">1.5×</button>
-        <button data-k="2">2×</button>
-      </div>
-      <button class="g-btn" id="toggleDemoBtn">显示模拟/异常态</button>
-      <a class="g-btn" id="protoLink" href="index_v6.0.html" target="_blank">打开交互原型 ↗</a>
-    </div>
-  </div>
-  <div class="g-cats" id="catBar"></div>
-</header>
-
-<main class="g-main" id="gallery">
-  <div class="g-status" id="statusMsg">正在渲染 MeshCore v5.1 全部界面，请稍候...</div>
-</main>
-
-<div class="g-modal" id="modal">
-  <div class="g-modal-box">
-    <div class="g-modal-head">
-      <div class="g-card-title">
-        <span class="g-card-name" id="modalTitle">交互预览</span>
-        <span class="g-card-key" id="modalKey"></span>
-      </div>
-      <div class="g-controls">
-        <a class="g-btn" id="modalExt" href="#" target="_blank">新标签页打开 ↗</a>
-        <button class="g-btn" id="modalClose">关闭 (Esc)</button>
-      </div>
-    </div>
-    <iframe class="g-modal-frame" id="modalFrame"></iframe>
-  </div>
-</div>
-
-<div class="g-modal" id="changelogModal" role="dialog" aria-modal="true" aria-label="版本改进说明">
-  <div class="cl-box">
-    <div class="cl-head">
-      <div class="cl-head-l">
+  <header class="g-header">
+    <div class="g-top">
+      <div class="g-brand">
         <span class="g-dot"></span>
-        <h2>版本视觉与工程改进说明</h2>
+        <h1 class="g-title" id="galleryTitle">MeshCore v6.0 · 全部界面平铺总览</h1>
+        <span class="g-count" id="countBadge">加载中...</span>
       </div>
       <div class="g-controls">
-        <div class="cl-tabs" id="clTabs">
-          <button data-cl="v6.0" class="active">v6.0 Bento 详解</button>
-          <button data-cl="v5.2">v5.2 暗色规范详解</button>
-          <button data-cl="diff">三版本指标横评</button>
+        <div class="g-seg" id="verSeg" title="切换原型版本对比">
+          <button data-ver="v6.0" class="active">v6.0 Bento</button>
+          <button data-ver="v5.2">v5.2 暗色规范</button>
+          <button data-ver="v5.1">v5.1 原版</button>
         </div>
-        <button class="g-btn" id="clClose">关闭 (Esc)</button>
+        <div class="g-theme-seg" id="themeSeg" title="切换 v6.0 配色方案（共 5 套）">
+          <button data-theme="sage" class="active"><i style="background:#C5EB2B"></i>先锋绿</button>
+          <button data-theme="dark"><i style="background:#171C13"></i>深色</button>
+          <button data-theme="light"><i style="background:#F2F3F5"></i>中性浅色</button>
+          <button data-theme="purple"><i style="background:#8E60FF"></i>深紫</button>
+          <button data-theme="gray"><i style="background:#CACAC8"></i>浅灰 2U</button>
+        </div>
+        <button class="g-btn g-btn-accent" id="changelogBtn" title="查看 v6.0 与 v5.2 详细改进说明">v6.0 改进说明</button>
+        <input class="g-search" id="searchInput" type="search" placeholder="搜索界面名 / key（如 map, lora, 聊天）...">
+        <div class="g-seg" id="zoomSeg" title="切换预览缩放比例">
+          <button data-k="1" class="active">1×</button>
+          <button data-k="1.25">1.25×</button>
+          <button data-k="1.5">1.5×</button>
+          <button data-k="2">2×</button>
+        </div>
+        <button class="g-btn" id="toggleDemoBtn">显示模拟/异常态</button>
+        <a class="g-btn" id="protoLink" href="index_v6.0.html" target="_blank">打开交互原型 ↗</a>
       </div>
     </div>
-    <div class="cl-body">
-      <!-- v6.0 Detailed Changelog -->
-      <div class="cl-pane active" data-pane="v6.0">
-        <div class="cl-hero">
-          <div class="cl-hero-top">
-            <span class="cl-badge">v6.0 Bento Contrast</span>
-            <span class="cl-badge sub">Wio Tracker L2 Pro · 320×240 · 900 nit IPS</span>
-            <span class="cl-badge sub">全量 67 屏重塑 · 真机已点亮验证</span>
-          </div>
-          <h3>面向户外强光屏的全新浅色 Bento 高对比视觉系统</h3>
-          <p>在 100% 保持原产品功能、信息架构与操作流不变的前提下，严格遵循 ESP32-S3R8 CPU-only LVGL 与 RGB565 渲染约束（零阴影、零模糊、零渐变、纯整数像素），将全量 67 个核心界面重塑为「暖灰绿画布 + 纸白卡片 + 曜石黑仪表块 + 酸柠檬绿焦点」的现代硬件 Bento 体系，显著抑制 900 nit IPS 屏户外镜面反光，同时强化信息层级与触控目标识别。</p>
-        </div>
+    <div class="g-cats" id="catBar"></div>
+  </header>
 
-        <div class="cl-sec">
-          <h3 class="cl-sec-title">1. 核心色彩系统与 5 套主题配色（Hex / RGB565）</h3>
-          <div class="cl-swatches">
-            <span class="cl-sw"><i style="background:#B8BEB0"></i>原版 · 暖灰绿 <code>#B8BEB0 · 0xBDF6</code></span>
-            <span class="cl-sw"><i style="background:#0B0E09"></i>深色 · 暗夜黑绿 <code>#0B0E09 / #171C13</code></span>
-            <span class="cl-sw"><i style="background:#F2F3F5"></i>中性浅色 · 无彩极简 <code>#F2F3F5 / #FFFFFF / #181A1F</code></span>
-            <span class="cl-sw"><i style="background:#8E60FF"></i>深紫 · 电光紫黑 <code>#8E60FF / #0A0A0A / #1A1A1A</code></span>
-            <span class="cl-sw"><i style="background:#CACAC8"></i>浅灰 · Cool Gray 2U <code>#CACAC8 · 0xCE59</code></span>
-            <span class="cl-sw"><i style="background:#C5EB2B"></i>酸柠檬绿焦点 <code>#C5EB2B · 0xC745</code></span>
-            <span class="cl-sw"><i style="background:#4D6B06"></i>暖橄榄绿状态 <code>#4D6B06 · 0x4B40</code></span>
-            <span class="cl-sw"><i style="background:#F5A623"></i>明黄收藏星 <code>#F5A623</code></span>
-          </div>
-          <div class="cl-grid">
-            <div class="cl-card">
-              <h4>5 套配色方案实时切换</h4>
-              <ul>
-                <li><b>原版（暖灰绿）</b>：保留原始 v6.0 配色 <span class="cl-code">#B8BEB0</span> 画布 + 纸白卡片 + 酸绿焦点。</li>
-                <li><b>深色</b>：<span class="cl-code">#0B0E09</span> 深邃底色 + <span class="cl-code">#171C13</span> 抬升 Bento 卡片 + 酸绿高亮；<b>中性浅色</b>：去除高饱和主题色，整体采用 <span class="cl-code">#F2F3F5</span> 浅灰白底 + 纯白卡片/底栏/锁屏/终端 + 炭黑 <span class="cl-code">#181A1F</span> 焦点。</li>
-                <li><b>深紫</b>：采用高饱和电光紫 <b>#8E60FF</b> + 纯黑底 <b>#0A0A0A</b> + 深炭卡 <b>#1A1A1A</b> + 纯白反色字；<b>浅灰 2U</b>：以 <b>PANTONE Cool Gray 2U（#CACAC8）</b>为画布搭配中性石墨黑与酸绿焦点。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>精密硬件同心圆角与空间栅格</h4>
-              <ul>
-                <li><b>320×240 硬件档圆角</b>：从偏臃肿的大圆角收紧为 <span class="cl-code">8 / 5 / 4 / 2px</span> 同心圆角体系（遵循 <span class="cl-code">R_inner = R_outer - Inset</span>，如 36px 底部坞内距 3px → 选中块 5px）。</li>
-                <li><b>严格整数栅格</b>：全局外边距 <span class="cl-code">8px</span>、模块间隙 <span class="cl-code">6px</span>、卡片内距 <span class="cl-code">8px 10px</span>，杜绝 0.5px/1.5px 亚像素渲染。</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+  <main class="g-main" id="gallery">
+    <div class="g-status" id="statusMsg">正在渲染 MeshCore v5.1 全部界面，请稍候...</div>
+  </main>
 
-        <div class="cl-sec">
-          <h3 class="cl-sec-title">2. 全局组件与交互视觉规范统一</h3>
-          <div class="cl-grid">
-            <div class="cl-card">
-              <h4>滑条与开关统一标准（全站 0 差异）</h4>
-              <ul>
-                <li>全站 5 处滑条（亮度、息屏时间、音量、进度等）与全部开关统一锁定为：<b>26px 胶囊高度 + 20px 酸绿圆点（无多余描边）+ 3px 四周等宽黑边</b>，彻底解决绿圈溢出与边距不齐问题。</li>
-                <li>顶部返回按钮统一为 <span class="cl-code">28×28px</span> 纸白圆形（外扩透明触控热区 ≥ 40px）；底部 Tab 坞改为悬浮曜石黑胶囊 + 酸绿激活块 + 无描边红点。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>头像与收藏语义全局唯一规则</h4>
-              <ul>
-                <li><b>频道头像</b>：统一酸绿底 <span class="cl-code">#C5EB2B</span> + 曜石黑文字/1px 井号。</li>
-                <li><b>个人/私信头像</b>：统一曜石黑底 <span class="cl-code">#0F110D</span> + 白字；联系人列表离线态改为灰底 <span class="cl-code">#D4D9CB</span> + 灰点，在线态右下角配酸绿圆点。</li>
-                <li><b>收藏标识</b>：详情页改用无底圈<b>明黄星标（#F5A623）</b>，列表页仅在姓名旁加 10px 星标，不再随意变更头像底色。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>1-bit 像素图标精修与字体字距</h4>
-              <ul>
-                <li><b>20+ 枚 1-bit 锐利像素图标精修</b>：重绘 45° 规则斜线屋顶首页 <span class="cl-code">house</span>、双人通讯录 <span class="cl-code">user-group</span>、1px 清晰对称井号 <span class="cl-code">hashtag</span>、斜切静音 <span class="cl-code">bell-slash</span>、2:1 等轴图层 <span class="cl-code">layer-group</span>、45° 蓝牙符文 <span class="cl-code">bluetooth</span>、列表 <span class="cl-code">list</span>，以及 HackerNoon 风格设置齿轮、设备信息与遥测等图标；<b>保留原版 SOS 与手电筒造型</b>。</li>
-                <li><b>整数 1px 字距</b>：全屏点阵正文强制 <span class="cl-code">letter-spacing: 1px</span>，消除 900 nit 屏笔画粘连。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>列表卡片与防溢出规范</h4>
-              <ul>
-                <li><b>单行截断防撑破</b>：全局为 <span class="cl-code">.row .mt</span> 增加单行省略截断，杜绝设置页与列表页文本换行撑爆卡片。</li>
-                <li><b>统一行高与箭头</b>：严格对齐卡片行高（如联系人详情全卡片统一 <span class="cl-code">38px</span>）与 <span class="cl-code">12px</span> 统一右侧箭标。</li>
-              </ul>
-            </div>
-          </div>
+  <div class="g-modal" id="modal">
+    <div class="g-modal-box">
+      <div class="g-modal-head">
+        <div class="g-card-title">
+          <span class="g-card-name" id="modalTitle">交互预览</span>
+          <span class="g-card-key" id="modalKey"></span>
         </div>
-
-        <div class="cl-sec">
-          <h3 class="cl-sec-title">3. 六大模块逐批精修明细（全部 67 屏）</h3>
-          <div class="cl-grid">
-            <div class="cl-card">
-              <h4>开机、锁屏与首次配置（8 屏）</h4>
-              <ul>
-                <li><b>开机自检</b>：升级为居中旗舰布局，底部留白 <span class="cl-code">24px</span>，采用 <span class="cl-code">100×11px</span> 横排白色 studio 版 <span class="cl-code">seeed studio</span> Logo。</li>
-                <li><b>锁屏界面</b>：双行堆叠标题 + 严格 224px 垂直栅格，移除突兀的特殊亮绿色。</li>
-                <li><b>首配流程</b>：地区默认选中第一项 <span class="cl-code">EU 868</span>；右上角 <span class="cl-code">1/3 · 2/3 · 3/3</span> 步骤胶囊统一改用主题酸绿色；设备角色合并为单卡片分组 <span class="cl-code">.bgroup</span>；语言选择保持独立悬浮卡片。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>首页桌面、应用与急救（10 屏）</h4>
-              <ul>
-                <li><b>首页桌面</b>：重构为三层 Bento——<span class="cl-code">74px</span> 酸绿时间主卡 + <span class="cl-code">34px</span> 曜石黑 GPS 条 + <span class="cl-code">62px</span> 纸白快捷格（图标左上对齐、去除冗余角标箭头）。</li>
-                <li><b>应用列表与状态栏</b>：移除应用格「框中框 <span class="cl-code">.sq</span>」嵌套；22px 顶部状态栏电池与信号图标重绘为曜石黑实心像素风。</li>
-                <li><b>SOS 紧急求救</b>：保留圆形红钮，内部文案改为 3 行堆叠 <span class="cl-code">SOS / Hold / 1.5s</span> 彻底解决溢出；下方频道/重复选择改为曜石黑分段条。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>聊天与频道管理（13 屏）</h4>
-              <ul>
-                <li><b>聊天会话</b>：去除输入框底下的灰色遮挡底块，改为透明悬浮输入胶囊 + 酸绿发送圆钮覆盖全高消息流；右上角详情/帮助图标去掉突兀白圈。</li>
-                <li><b>消息列表与频道详情</b>：修复添加频道按钮样式；优化 <span class="cl-code">Mute notifications</span> 视觉、井号粗细与频道管理图标。</li>
-                <li><b>新建/重命名频道</b>：精确压缩中部表单高度至 <span class="cl-code">81px</span>，确保小屏不遮挡键盘。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>地图、卫星与航点（13 屏）</h4>
-              <ul>
-                <li><b>地图视图</b>：解放空间全屏边缘铺满（仅保留 22px 顶部状态栏），底部导航栏与缩放/定位控件悬浮固定。</li>
-                <li><b>卫星天空图与列表</b>：天空图改用浅色 Bento 雷达（<span class="cl-code">108px</span> 纸白圆盘 + 粗体 <span class="cl-code">28px</span> 曜石黑 <span class="cl-code">MC</span> 圆心 + 描边酸绿星点）；卫星列表顶部留白 <span class="cl-code">46px</span>、紧凑 <span class="cl-code">30px</span> 行高 + 曜石黑信号柱 + 酸绿 <span class="cl-code">used</span> 标签。</li>
-                <li><b>新建航点</b>：无定位状态改为柔和红底 <span class="cl-code">NO FIX</span> 胶囊，去除突兀特殊底色。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>联系人与详情（3 屏）</h4>
-              <ul>
-                <li><b>在线/离线一眼区分</b>：在线节点为曜石黑头像 + 酸绿在线圆点；离线节点为灰底头像 + 灰色圆点；收藏仅以姓名旁星标标识。</li>
-                <li><b>详情卡片规整</b>：修复首卡与次卡高度及箭头不一致问题，全页卡片统一 <span class="cl-code">38px</span> 行高与 <span class="cl-code">12px</span> 箭标。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>设置与系统工具（20 屏）</h4>
-              <ul>
-                <li><b>网络与蓝牙</b>：蓝牙图标升级为 16×16 45° 蓝牙符文；配对码页采用曜石黑大卡 + 36px 酸绿配对码。</li>
-                <li><b>GPS / 设备信息 / 遥测 / 终端</b>：修复 GPS 下方卡片换行溢出；设备信息与传感器遥测全量换装精修图标；CLI 终端光标改用酸柠檬绿。</li>
-              </ul>
-            </div>
-          </div>
+        <div class="g-controls">
+          <a class="g-btn" id="modalExt" href="#" target="_blank">新标签页打开 ↗</a>
+          <button class="g-btn" id="modalClose">关闭 (Esc)</button>
         </div>
       </div>
+      <iframe class="g-modal-frame" id="modalFrame"></iframe>
+    </div>
+  </div>
 
-      <!-- v5.2 Detailed Changelog -->
-      <div class="cl-pane" data-pane="v5.2">
-        <div class="cl-hero">
-          <div class="cl-hero-top">
-            <span class="cl-badge">v5.2 Dark Spec</span>
-            <span class="cl-badge sub">相对 v5.1 原版 · LVGL 暗色规范收敛版</span>
-            <span class="cl-badge sub">67 核心屏 + 29 异常态全量加固</span>
+  <div class="g-modal" id="changelogModal" role="dialog" aria-modal="true" aria-label="版本改进说明">
+    <div class="cl-box">
+      <div class="cl-head">
+        <div class="cl-head-l">
+          <span class="g-dot"></span>
+          <h2>版本视觉与工程改进说明</h2>
+        </div>
+        <div class="g-controls">
+          <div class="cl-tabs" id="clTabs">
+            <button data-cl="v6.0" class="active">v6.0 Bento 详解</button>
+            <button data-cl="v5.2">v5.2 暗色规范详解</button>
+            <button data-cl="diff">三版本指标横评</button>
           </div>
-          <h3>保留 v5.1 经典暗色骨架，面向 L2 Pro 硬件约束的系统级视觉规范化</h3>
-          <p>在不改变原版深色界面风格与全部交互流程的前提下，针对 Wio Tracker L2 Pro 实测硬件红线（3.2" 900 nit IPS、NV3031B RGB565、ESP32-S3R8 无 GPU/2D 加速、GT911 电容触控），系统清理了渐变、阴影、半透明叠加、小数像素与低对比度文字，使原版暗色 UI 可直接对照 LVGL 规范落地。</p>
+          <button class="g-btn" id="clClose">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="cl-body">
+        <!-- v6.0 Detailed Changelog -->
+        <div class="cl-pane active" data-pane="v6.0">
+          <div class="cl-hero">
+            <div class="cl-hero-top">
+              <span class="cl-badge">v6.0 Bento Contrast</span>
+              <span class="cl-badge sub">Wio Tracker L2 Pro · 320×240 · 900 nit IPS</span>
+              <span class="cl-badge sub">全量 67 屏重塑 · 真机已点亮验证</span>
+            </div>
+            <h3>面向户外强光屏的全新浅色 Bento 高对比视觉系统</h3>
+            <p>在 100% 保持原产品功能、信息架构与操作流不变的前提下，严格遵循 ESP32-S3R8 CPU-only LVGL 与 RGB565 渲染约束（零阴影、零模糊、零渐变、纯整数像素），将全量 67
+              个核心界面重塑为「暖灰绿画布 + 纸白卡片 + 曜石黑仪表块 + 酸柠檬绿焦点」的现代硬件 Bento 体系，显著抑制 900 nit IPS 屏户外镜面反光，同时强化信息层级与触控目标识别。</p>
+          </div>
+
+          <div class="cl-sec">
+            <h3 class="cl-sec-title">1. 核心色彩系统与 5 套主题配色（Hex / RGB565）</h3>
+            <div class="cl-swatches">
+              <span class="cl-sw"><i style="background:#C5EB2B"></i>先锋绿 · 暖灰绿 <code>#B8BEB0 / #C5EB2B</code></span>
+              <span class="cl-sw"><i style="background:#0B0E09"></i>深色 · 暗夜黑绿 <code>#0B0E09 / #171C13</code></span>
+              <span class="cl-sw"><i style="background:#F2F3F5"></i>中性浅色 · 无彩极简
+                <code>#F2F3F5 / #FFFFFF / #181A1F</code></span>
+              <span class="cl-sw"><i style="background:#8E60FF"></i>深紫 · 电光紫黑
+                <code>#8E60FF / #0A0A0A / #1A1A1A</code></span>
+              <span class="cl-sw"><i style="background:#CACAC8"></i>浅灰 · Cool Gray 2U
+                <code>#CACAC8 · 0xCE59</code></span>
+              <span class="cl-sw"><i style="background:#C5EB2B"></i>酸柠檬绿焦点 <code>#C5EB2B · 0xC745</code></span>
+              <span class="cl-sw"><i style="background:#4D6B06"></i>暖橄榄绿状态 <code>#4D6B06 · 0x4B40</code></span>
+              <span class="cl-sw"><i style="background:#F5A623"></i>明黄收藏星 <code>#F5A623</code></span>
+            </div>
+            <div class="cl-grid">
+              <div class="cl-card">
+                <h4>5 套配色方案实时切换</h4>
+                <ul>
+                  <li><b>先锋绿（暖灰绿）</b>：v6.0 首发标志配色 <span class="cl-code">#B8BEB0</span> 画布 + 纸白卡片 + 酸绿焦点。</li>
+                  <li><b>深色</b>：<span class="cl-code">#0B0E09</span> 深邃底色 + <span class="cl-code">#171C13</span> 抬升
+                    Bento 卡片 + 酸绿高亮；<b>中性浅色</b>：去除高饱和主题色，整体采用 <span class="cl-code">#F2F3F5</span> 浅灰白底 + 纯白卡片/底栏/锁屏/终端
+                    + 炭黑 <span class="cl-code">#181A1F</span> 焦点。</li>
+                  <li><b>深紫</b>：采用高饱和电光紫 <b>#8E60FF</b> + 纯黑底 <b>#0A0A0A</b> + 深炭卡 <b>#1A1A1A</b> + 纯白反色字；<b>浅灰 2U</b>：以
+                    <b>PANTONE Cool Gray 2U（#CACAC8）</b>为画布搭配中性石墨黑与酸绿焦点。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>精密硬件同心圆角与空间栅格</h4>
+                <ul>
+                  <li><b>320×240 硬件档圆角</b>：从偏臃肿的大圆角收紧为 <span class="cl-code">8 / 5 / 4 / 2px</span> 同心圆角体系（遵循 <span
+                      class="cl-code">R_inner = R_outer - Inset</span>，如 36px 底部坞内距 3px → 选中块 5px）。</li>
+                  <li><b>严格整数栅格</b>：全局外边距 <span class="cl-code">8px</span>、模块间隙 <span class="cl-code">6px</span>、卡片内距
+                    <span class="cl-code">8px 10px</span>，杜绝 0.5px/1.5px 亚像素渲染。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cl-sec">
+            <h3 class="cl-sec-title">2. 全局组件与交互视觉规范统一</h3>
+            <div class="cl-grid">
+              <div class="cl-card">
+                <h4>滑条与开关统一标准（全站 0 差异）</h4>
+                <ul>
+                  <li>全站 5 处滑条（亮度、息屏时间、音量、进度等）与全部开关统一锁定为：<b>26px 胶囊高度 + 20px 酸绿圆点（无多余描边）+ 3px
+                      四周等宽黑边</b>，彻底解决绿圈溢出与边距不齐问题。</li>
+                  <li>顶部返回按钮统一为 <span class="cl-code">28×28px</span> 纸白圆形（外扩透明触控热区 ≥ 40px）；底部 Tab 坞改为悬浮曜石黑胶囊 + 酸绿激活块 +
+                    无描边红点。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>头像与收藏语义全局唯一规则</h4>
+                <ul>
+                  <li><b>频道头像</b>：统一酸绿底 <span class="cl-code">#C5EB2B</span> + 曜石黑文字/1px 井号。</li>
+                  <li><b>个人/私信头像</b>：统一曜石黑底 <span class="cl-code">#0F110D</span> + 白字；联系人列表离线态改为灰底 <span
+                      class="cl-code">#D4D9CB</span> + 灰点，在线态右下角配酸绿圆点。</li>
+                  <li><b>收藏标识</b>：详情页改用无底圈<b>明黄星标（#F5A623）</b>，列表页仅在姓名旁加 10px 星标，不再随意变更头像底色。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>1-bit 像素图标精修与字体字距</h4>
+                <ul>
+                  <li><b>20+ 枚 1-bit 锐利像素图标精修</b>：重绘 45° 规则斜线屋顶首页 <span class="cl-code">house</span>、双人通讯录 <span
+                      class="cl-code">user-group</span>、1px 清晰对称井号 <span class="cl-code">hashtag</span>、斜切静音 <span
+                      class="cl-code">bell-slash</span>、2:1 等轴图层 <span class="cl-code">layer-group</span>、45° 蓝牙符文 <span
+                      class="cl-code">bluetooth</span>、列表 <span class="cl-code">list</span>，以及 HackerNoon
+                    风格设置齿轮、设备信息与遥测等图标；<b>保留原版 SOS 与手电筒造型</b>。</li>
+                  <li><b>整数 1px 字距</b>：全屏点阵正文强制 <span class="cl-code">letter-spacing: 1px</span>，消除 900 nit 屏笔画粘连。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>列表卡片与防溢出规范</h4>
+                <ul>
+                  <li><b>单行截断防撑破</b>：全局为 <span class="cl-code">.row .mt</span> 增加单行省略截断，杜绝设置页与列表页文本换行撑爆卡片。</li>
+                  <li><b>统一行高与箭头</b>：严格对齐卡片行高（如联系人详情全卡片统一 <span class="cl-code">38px</span>）与 <span
+                      class="cl-code">12px</span> 统一右侧箭标。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cl-sec">
+            <h3 class="cl-sec-title">3. 六大模块逐批精修明细（全部 67 屏）</h3>
+            <div class="cl-grid">
+              <div class="cl-card">
+                <h4>开机、锁屏与首次配置（8 屏）</h4>
+                <ul>
+                  <li><b>开机自检</b>：升级为居中旗舰布局，底部留白 <span class="cl-code">24px</span>，采用 <span
+                      class="cl-code">100×11px</span> 横排白色 studio 版 <span class="cl-code">seeed studio</span> Logo。</li>
+                  <li><b>锁屏界面</b>：双行堆叠标题 + 严格 224px 垂直栅格，移除突兀的特殊亮绿色。</li>
+                  <li><b>首配流程</b>：地区默认选中第一项 <span class="cl-code">EU 868</span>；右上角 <span class="cl-code">1/3 · 2/3 ·
+                      3/3</span> 步骤胶囊统一改用主题酸绿色；设备角色合并为单卡片分组 <span class="cl-code">.bgroup</span>；语言选择保持独立悬浮卡片。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>首页桌面、应用与急救（10 屏）</h4>
+                <ul>
+                  <li><b>首页桌面</b>：重构为三层 Bento——<span class="cl-code">74px</span> 酸绿时间主卡 + <span
+                      class="cl-code">34px</span> 曜石黑 GPS 条 + <span class="cl-code">62px</span> 纸白快捷格（图标左上对齐、去除冗余角标箭头）。
+                  </li>
+                  <li><b>应用列表与状态栏</b>：移除应用格「框中框 <span class="cl-code">.sq</span>」嵌套；22px 顶部状态栏电池与信号图标重绘为曜石黑实心像素风。</li>
+                  <li><b>SOS 紧急求救</b>：保留圆形红钮，内部文案改为 3 行堆叠 <span class="cl-code">SOS / Hold / 1.5s</span>
+                    彻底解决溢出；下方频道/重复选择改为曜石黑分段条。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>聊天与频道管理（13 屏）</h4>
+                <ul>
+                  <li><b>聊天会话</b>：去除输入框底下的灰色遮挡底块，改为透明悬浮输入胶囊 + 酸绿发送圆钮覆盖全高消息流；右上角详情/帮助图标去掉突兀白圈。</li>
+                  <li><b>消息列表与频道详情</b>：修复添加频道按钮样式；优化 <span class="cl-code">Mute notifications</span> 视觉、井号粗细与频道管理图标。
+                  </li>
+                  <li><b>新建/重命名频道</b>：精确压缩中部表单高度至 <span class="cl-code">81px</span>，确保小屏不遮挡键盘。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>地图、卫星与航点（13 屏）</h4>
+                <ul>
+                  <li><b>地图视图</b>：解放空间全屏边缘铺满（仅保留 22px 顶部状态栏），底部导航栏与缩放/定位控件悬浮固定。</li>
+                  <li><b>卫星天空图与列表</b>：天空图改用浅色 Bento 雷达（<span class="cl-code">108px</span> 纸白圆盘 + 粗体 <span
+                      class="cl-code">28px</span> 曜石黑 <span class="cl-code">MC</span> 圆心 + 描边酸绿星点）；卫星列表顶部留白 <span
+                      class="cl-code">46px</span>、紧凑 <span class="cl-code">30px</span> 行高 + 曜石黑信号柱 + 酸绿 <span
+                      class="cl-code">used</span> 标签。</li>
+                  <li><b>新建航点</b>：无定位状态改为柔和红底 <span class="cl-code">NO FIX</span> 胶囊，去除突兀特殊底色。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>联系人与详情（3 屏）</h4>
+                <ul>
+                  <li><b>在线/离线一眼区分</b>：在线节点为曜石黑头像 + 酸绿在线圆点；离线节点为灰底头像 + 灰色圆点；收藏仅以姓名旁星标标识。</li>
+                  <li><b>详情卡片规整</b>：修复首卡与次卡高度及箭头不一致问题，全页卡片统一 <span class="cl-code">38px</span> 行高与 <span
+                      class="cl-code">12px</span> 箭标。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>设置与系统工具（20 屏）</h4>
+                <ul>
+                  <li><b>网络与蓝牙</b>：蓝牙图标升级为 16×16 45° 蓝牙符文；配对码页采用曜石黑大卡 + 36px 酸绿配对码。</li>
+                  <li><b>GPS / 设备信息 / 遥测 / 终端</b>：修复 GPS 下方卡片换行溢出；设备信息与传感器遥测全量换装精修图标；CLI 终端光标改用酸柠檬绿。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="cl-sec">
-          <h3 class="cl-sec-title">1. 核心量化验收改进（v5.1 → v5.2）</h3>
+        <!-- v5.2 Detailed Changelog -->
+        <div class="cl-pane" data-pane="v5.2">
+          <div class="cl-hero">
+            <div class="cl-hero-top">
+              <span class="cl-badge">v5.2 Dark Spec</span>
+              <span class="cl-badge sub">相对 v5.1 原版 · LVGL 暗色规范收敛版</span>
+              <span class="cl-badge sub">67 核心屏 + 29 异常态全量加固</span>
+            </div>
+            <h3>保留 v5.1 经典暗色骨架，面向 L2 Pro 硬件约束的系统级视觉规范化</h3>
+            <p>在不改变原版深色界面风格与全部交互流程的前提下，针对 Wio Tracker L2 Pro 实测硬件红线（3.2" 900 nit IPS、NV3031B RGB565、ESP32-S3R8 无 GPU/2D
+              加速、GT911 电容触控），系统清理了渐变、阴影、半透明叠加、小数像素与低对比度文字，使原版暗色 UI 可直接对照 LVGL 规范落地。</p>
+          </div>
+
+          <div class="cl-sec">
+            <h3 class="cl-sec-title">1. 核心量化验收改进（v5.1 → v5.2）</h3>
+            <table class="cl-table">
+              <thead>
+                <tr>
+                  <th>优化项</th>
+                  <th>v5.1 原版</th>
+                  <th>v5.2 优化版</th>
+                  <th>硬件与视觉收益</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>屏内渐变（gradient）</td>
+                  <td>4 处</td>
+                  <td><b>0 处（清零）</b></td>
+                  <td>指南针表盘、音乐封面改为纯 RGB565 实色，彻底杜绝 16 位色色带</td>
+                </tr>
+                <tr>
+                  <td>屏内半透明（rgba）</td>
+                  <td>88 处</td>
+                  <td><b>31 处（-65%）</b></td>
+                  <td>锁屏卡片、天空图底栏、选中态、警示底改为实色 Token，降低 CPU 混合开销</td>
+                </tr>
+                <tr>
+                  <td>屏内阴影（box-shadow）</td>
+                  <td>19 处</td>
+                  <td><b>大幅收敛</b></td>
+                  <td>弹窗、地图浮层、Toast、Snack、收藏行去除模糊阴影，契合 LVGL 无 GPU 约束</td>
+                </tr>
+                <tr>
+                  <td>小数像素描边（1.5px）</td>
+                  <td>2 处</td>
+                  <td><b>0 处（清零）</b></td>
+                  <td>100% 对齐整数像素规则，避免 125 ppi 屏幕描边发虚或抖动</td>
+                </tr>
+                <tr>
+                  <td>失效 CSS 选择器</td>
+                  <td>4 处</td>
+                  <td><b>0 处（修复）</b></td>
+                  <td>修复 <span class="cl-code">.appi.dan</span> / <span class="cl-code">.appi.lime</span> 等失效样式并统一弹窗规范
+                  </td>
+                </tr>
+                <tr>
+                  <td>最弱文字对比度（--t3）</td>
+                  <td>3.3:1 ~ 4.6:1</td>
+                  <td><b>≥ 6.8:1</b></td>
+                  <td>900 nit 户外强光环境下，时间戳/辅助说明/禁用态全部清晰可读</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cl-sec">
+            <h3 class="cl-sec-title">2. 色彩、圆角、图标与组件详细改进</h3>
+            <div class="cl-grid">
+              <div class="cl-card">
+                <h4>三层深橄榄表面与户外高对比文字</h4>
+                <ul>
+                  <li>确立 RGB565 安全的 3 级实色表面：<span class="cl-code">--bg #0A0C07</span>、<span class="cl-code">--s1
+                      #16190F</span>、<span class="cl-code">--s2 #1F2416</span>，配合 3 级 1px 实色描边（<span
+                      class="cl-code">--ln / --bd1 / --bd2</span>）。</li>
+                  <li>主文字 <span class="cl-code">--t1 #F4F6EC</span>（18.01:1）、次文字 <span class="cl-code">--t2
+                      #B3BCA2</span>（9.95:1）、弱提示 <span class="cl-code">--t3 #9AA488</span>（7.52:1 / 6.81:1），全层级户外可读。
+                  </li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>四档圆角 Token 收敛</h4>
+                <ul>
+                  <li>将原版 20+ 种散落圆角收敛为统一 4 档：<span class="cl-code">--r-xs: 4px</span>（微标签）、<span class="cl-code">--r-sm:
+                      6px</span>（键帽/分段块）、<span class="cl-code">--r-md: 8px</span>（常规按钮/输入框/Tab）、<span
+                      class="cl-code">--r-lg: 10px</span>（容器卡片/弹窗/气泡）及 <span class="cl-code">999px</span> 胶囊。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>1-bit 像素图标与开机 Logo 精修</h4>
+                <ul>
+                  <li>手工重绘 45° 规则斜线屋顶首页 <span class="cl-code">house</span>、双人通讯录 <span
+                      class="cl-code">user-group</span>，以及 HackerNoon Pixel 风格的设置齿轮等多枚 1-bit 锐利像素图标（保留原版 SOS 与手电筒造型）。
+                  </li>
+                  <li>开机自检页 Logo 由上下排列改为横排原版比例，并将 <span class="cl-code">studio</span> 改为高对比白色 <span
+                      class="cl-code">#F4F6EC</span>。</li>
+                </ul>
+              </div>
+              <div class="cl-card">
+                <h4>组件规范统一与触控热区加固</h4>
+                <ul>
+                  <li><b>弹窗与浮层统一</b>：统一 <span class="cl-code">.sheet</span> 与 <span class="cl-code">.panel51</span>
+                    底部弹窗（<span class="cl-code">--s2</span> 底 + <span class="cl-code">1px --bd2</span> + <span
+                      class="cl-code">--r-lg</span>）；地图浮层控件全部改用 <span class="cl-code">--bg-bar</span> 实色底 + 1px 描边。</li>
+                  <li><b>选中态与触控保护</b>：收藏/当前选中行统一 <span class="cl-code">--lime-bg</span> + 3px 左侧 <span
+                      class="cl-code">--lime</span> 实色条；顶栏返回键（36×28px）与滑块均增加透明外扩热区，兼顾物理黑边安全边距。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Version Comparison Table -->
+        <div class="cl-pane" data-pane="diff">
+          <div class="cl-hero">
+            <div class="cl-hero-top">
+              <span class="cl-badge">横评总览</span>
+              <span class="cl-badge sub">v5.1 原版 → v5.2 暗色规范 → v6.0 Bento</span>
+            </div>
+            <h3>三版本核心设计维度对比</h3>
+            <p>三个版本共享 100% 相同的 67 个核心界面与交互逻辑；v5.2 聚焦暗色系硬件规范化落地，v6.0 在此基础上完成面向户外强光屏的浅色 Bento 视觉重塑。</p>
+          </div>
+
           <table class="cl-table">
             <thead>
               <tr>
-                <th>优化项</th>
-                <th>v5.1 原版</th>
-                <th>v5.2 优化版</th>
-                <th>硬件与视觉收益</th>
+                <th>对比维度</th>
+                <th>v5.1 原版基线</th>
+                <th>v5.2 暗色规范版</th>
+                <th>v6.0 Bento 高对比版</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>屏内渐变（gradient）</td>
-                <td>4 处</td>
-                <td><b>0 处（清零）</b></td>
-                <td>指南针表盘、音乐封面改为纯 RGB565 实色，彻底杜绝 16 位色色带</td>
+                <td>整体视觉策略</td>
+                <td>深色功能列表原型</td>
+                <td>高对比深橄榄暗色规范体系</td>
+                <td>浅色 Bento（暖灰绿画布 + 纸白卡片 + 曜石黑仪表 + 酸绿焦点）</td>
               </tr>
               <tr>
-                <td>屏内半透明（rgba）</td>
-                <td>88 处</td>
-                <td><b>31 处（-65%）</b></td>
-                <td>锁屏卡片、天空图底栏、选中态、警示底改为实色 Token，降低 CPU 混合开销</td>
+                <td>户外 900 nit 抗反光</td>
+                <td>深底易反光，弱文字对比度最低 3.3:1</td>
+                <td>深底弱文字拉升至 ≥ 6.8:1</td>
+                <td>浅色纸白主卡片显著抑制镜面反光，主文字对比度 > 14:1</td>
               </tr>
               <tr>
-                <td>屏内阴影（box-shadow）</td>
-                <td>19 处</td>
-                <td><b>大幅收敛</b></td>
-                <td>弹窗、地图浮层、Toast、Snack、收藏行去除模糊阴影，契合 LVGL 无 GPU 约束</td>
+                <td>RGB565 特效约束</td>
+                <td>含 4 处渐变、19 处阴影、88 处 rgba、1.5px 描边</td>
+                <td>0 渐变、0 小数描边、rgba 减 65%、去模糊阴影</td>
+                <td>屏内 0 渐变、0 阴影、0 模糊、全纯平实色块</td>
               </tr>
               <tr>
-                <td>小数像素描边（1.5px）</td>
-                <td>2 处</td>
-                <td><b>0 处（清零）</b></td>
-                <td>100% 对齐整数像素规则，避免 125 ppi 屏幕描边发虚或抖动</td>
+                <td>圆角体系</td>
+                <td>20+ 种散落圆角</td>
+                <td>4 档收敛（4 / 6 / 8 / 10px）</td>
+                <td>精密硬件同心圆角（2 / 4 / 5 / 8px + 999px）</td>
               </tr>
               <tr>
-                <td>失效 CSS 选择器</td>
-                <td>4 处</td>
-                <td><b>0 处（修复）</b></td>
-                <td>修复 <span class="cl-code">.appi.dan</span> / <span class="cl-code">.appi.lime</span> 等失效样式并统一弹窗规范</td>
+                <td>点阵字体字距</td>
+                <td>默认 0px，部分笔画易粘连</td>
+                <td>标题 1px，正文默认</td>
+                <td>全屏正文强制整数 1px 字距，点阵清晰利落</td>
               </tr>
               <tr>
-                <td>最弱文字对比度（--t3）</td>
-                <td>3.3:1 ~ 4.6:1</td>
-                <td><b>≥ 6.8:1</b></td>
-                <td>900 nit 户外强光环境下，时间戳/辅助说明/禁用态全部清晰可读</td>
+                <td>像素图标体系</td>
+                <td>Font Awesome 采样原版（部分斜线突兀）</td>
+                <td>精修首页/通讯录/设置等核心图标 + 横排白字 Seeed Logo</td>
+                <td>全量精修 20+ 枚 1-bit 图标（含井号/静音/图层/蓝牙/遥测/设备信息）</td>
+              </tr>
+              <tr>
+                <td>滑条与开关规范</td>
+                <td>各页高度/边距不统一</td>
+                <td>统一描边与基础高度（30~36px）</td>
+                <td>全站唯一标准：26px 胶囊 + 20px 酸绿圆点 + 3px 等宽黑边</td>
+              </tr>
+              <tr>
+                <td>头像与在线/收藏语义</td>
+                <td>颜色混用，在线状态弱</td>
+                <td>沿用原版逻辑</td>
+                <td>频道酸绿 / 个人曜石黑（离线灰+在线绿点）/ 收藏明黄星标</td>
+              </tr>
+              <tr>
+                <td>核心页空间利用</td>
+                <td>传统列表与固定底栏</td>
+                <td>沿用原版布局</td>
+                <td>首页三层 Bento / 地图全屏铺满+悬浮坞 / 聊天去输入底块 / 浅色天空图</td>
+              </tr>
+              <tr>
+                <td>实机验证</td>
+                <td>仅 Web 原型</td>
+                <td>LVGL 规范文档完备</td>
+                <td>已 1:1 RGB565 RLE 压缩烧录 Wio Tracker L2 Pro 真机点亮</td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <div class="cl-sec">
-          <h3 class="cl-sec-title">2. 色彩、圆角、图标与组件详细改进</h3>
-          <div class="cl-grid">
-            <div class="cl-card">
-              <h4>三层深橄榄表面与户外高对比文字</h4>
-              <ul>
-                <li>确立 RGB565 安全的 3 级实色表面：<span class="cl-code">--bg #0A0C07</span>、<span class="cl-code">--s1 #16190F</span>、<span class="cl-code">--s2 #1F2416</span>，配合 3 级 1px 实色描边（<span class="cl-code">--ln / --bd1 / --bd2</span>）。</li>
-                <li>主文字 <span class="cl-code">--t1 #F4F6EC</span>（18.01:1）、次文字 <span class="cl-code">--t2 #B3BCA2</span>（9.95:1）、弱提示 <span class="cl-code">--t3 #9AA488</span>（7.52:1 / 6.81:1），全层级户外可读。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>四档圆角 Token 收敛</h4>
-              <ul>
-                <li>将原版 20+ 种散落圆角收敛为统一 4 档：<span class="cl-code">--r-xs: 4px</span>（微标签）、<span class="cl-code">--r-sm: 6px</span>（键帽/分段块）、<span class="cl-code">--r-md: 8px</span>（常规按钮/输入框/Tab）、<span class="cl-code">--r-lg: 10px</span>（容器卡片/弹窗/气泡）及 <span class="cl-code">999px</span> 胶囊。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>1-bit 像素图标与开机 Logo 精修</h4>
-              <ul>
-                <li>手工重绘 45° 规则斜线屋顶首页 <span class="cl-code">house</span>、双人通讯录 <span class="cl-code">user-group</span>，以及 HackerNoon Pixel 风格的设置齿轮等多枚 1-bit 锐利像素图标（保留原版 SOS 与手电筒造型）。</li>
-                <li>开机自检页 Logo 由上下排列改为横排原版比例，并将 <span class="cl-code">studio</span> 改为高对比白色 <span class="cl-code">#F4F6EC</span>。</li>
-              </ul>
-            </div>
-            <div class="cl-card">
-              <h4>组件规范统一与触控热区加固</h4>
-              <ul>
-                <li><b>弹窗与浮层统一</b>：统一 <span class="cl-code">.sheet</span> 与 <span class="cl-code">.panel51</span> 底部弹窗（<span class="cl-code">--s2</span> 底 + <span class="cl-code">1px --bd2</span> + <span class="cl-code">--r-lg</span>）；地图浮层控件全部改用 <span class="cl-code">--bg-bar</span> 实色底 + 1px 描边。</li>
-                <li><b>选中态与触控保护</b>：收藏/当前选中行统一 <span class="cl-code">--lime-bg</span> + 3px 左侧 <span class="cl-code">--lime</span> 实色条；顶栏返回键（36×28px）与滑块均增加透明外扩热区，兼顾物理黑边安全边距。</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3-Version Comparison Table -->
-      <div class="cl-pane" data-pane="diff">
-        <div class="cl-hero">
-          <div class="cl-hero-top">
-            <span class="cl-badge">横评总览</span>
-            <span class="cl-badge sub">v5.1 原版 → v5.2 暗色规范 → v6.0 Bento</span>
-          </div>
-          <h3>三版本核心设计维度对比</h3>
-          <p>三个版本共享 100% 相同的 67 个核心界面与交互逻辑；v5.2 聚焦暗色系硬件规范化落地，v6.0 在此基础上完成面向户外强光屏的浅色 Bento 视觉重塑。</p>
-        </div>
-
-        <table class="cl-table">
-          <thead>
-            <tr>
-              <th>对比维度</th>
-              <th>v5.1 原版基线</th>
-              <th>v5.2 暗色规范版</th>
-              <th>v6.0 Bento 高对比版</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>整体视觉策略</td>
-              <td>深色功能列表原型</td>
-              <td>高对比深橄榄暗色规范体系</td>
-              <td>浅色 Bento（暖灰绿画布 + 纸白卡片 + 曜石黑仪表 + 酸绿焦点）</td>
-            </tr>
-            <tr>
-              <td>户外 900 nit 抗反光</td>
-              <td>深底易反光，弱文字对比度最低 3.3:1</td>
-              <td>深底弱文字拉升至 ≥ 6.8:1</td>
-              <td>浅色纸白主卡片显著抑制镜面反光，主文字对比度 > 14:1</td>
-            </tr>
-            <tr>
-              <td>RGB565 特效约束</td>
-              <td>含 4 处渐变、19 处阴影、88 处 rgba、1.5px 描边</td>
-              <td>0 渐变、0 小数描边、rgba 减 65%、去模糊阴影</td>
-              <td>屏内 0 渐变、0 阴影、0 模糊、全纯平实色块</td>
-            </tr>
-            <tr>
-              <td>圆角体系</td>
-              <td>20+ 种散落圆角</td>
-              <td>4 档收敛（4 / 6 / 8 / 10px）</td>
-              <td>精密硬件同心圆角（2 / 4 / 5 / 8px + 999px）</td>
-            </tr>
-            <tr>
-              <td>点阵字体字距</td>
-              <td>默认 0px，部分笔画易粘连</td>
-              <td>标题 1px，正文默认</td>
-              <td>全屏正文强制整数 1px 字距，点阵清晰利落</td>
-            </tr>
-            <tr>
-              <td>像素图标体系</td>
-              <td>Font Awesome 采样原版（部分斜线突兀）</td>
-              <td>精修首页/通讯录/设置等核心图标 + 横排白字 Seeed Logo</td>
-              <td>全量精修 20+ 枚 1-bit 图标（含井号/静音/图层/蓝牙/遥测/设备信息）</td>
-            </tr>
-            <tr>
-              <td>滑条与开关规范</td>
-              <td>各页高度/边距不统一</td>
-              <td>统一描边与基础高度（30~36px）</td>
-              <td>全站唯一标准：26px 胶囊 + 20px 酸绿圆点 + 3px 等宽黑边</td>
-            </tr>
-            <tr>
-              <td>头像与在线/收藏语义</td>
-              <td>颜色混用，在线状态弱</td>
-              <td>沿用原版逻辑</td>
-              <td>频道酸绿 / 个人曜石黑（离线灰+在线绿点）/ 收藏明黄星标</td>
-            </tr>
-            <tr>
-              <td>核心页空间利用</td>
-              <td>传统列表与固定底栏</td>
-              <td>沿用原版布局</td>
-              <td>首页三层 Bento / 地图全屏铺满+悬浮坞 / 聊天去输入底块 / 浅色天空图</td>
-            </tr>
-            <tr>
-              <td>实机验证</td>
-              <td>仅 Web 原型</td>
-              <td>LVGL 规范文档完备</td>
-              <td>已 1:1 RGB565 RLE 压缩烧录 Wio Tracker L2 Pro 真机点亮</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </div>
-</div>
 
-<iframe id="srcFrame"></iframe>
+  <iframe id="srcFrame"></iframe>
 
-<script>
-const VERSIONS = {
-  'v6.0': 'index_v6.0.html',
-  'v5.2': 'index_v5.2.html',
-  'v5.1': 'index_v5.1_2026-12-18(1).html'
-};
-let currentVer = 'v6.0';
-let currentTheme = 'sage';
-let SOURCE_URL = VERSIONS[currentVer];
-
-const GROUPS = [
-  {
-    id: 'boot',
-    title: '开机、锁屏与首次配置',
-    items: [
-      ['off', '关机 / 深睡'],
-      ['boot', '开机自检'],
-      ['lock', '锁屏界面'],
-      ['region', '首配 · 地区选择'],
-      ['device', '首配 · 设备角色'],
-      ['name', '首配 · 设备名称'],
-      ['lang', '首配 · 语言选择'],
-      ['done', '首配 · 完成'],
-    ]
-  },
-  {
-    id: 'home',
-    title: '桌面、应用与广播',
-    items: [
-      ['home', '首页桌面'],
-      ['apps', '应用列表'],
-      ['addTile', '添加桌面磁贴'],
-      ['advert', '节点广播 Advert'],
-    ]
-  },
-  {
-    id: 'chat',
-    title: '聊天、输入与频道管理',
-    items: [
-      ['chatList', '消息列表'],
-      ['chat', '聊天会话'],
-      ['compose', '消息输入'],
-      ['emoji', '表情选择'],
-      ['quick', '快捷消息'],
-      ['chd', '频道详情'],
-      ['cfm', '二次确认弹窗'],
-      ['share', '分享频道'],
-      ['qr', '频道二维码'],
-      ['keyEdit', '编辑频道密钥'],
-      ['keyNew', '新建频道密钥'],
-      ['newCh', '新建 / 重命名频道'],
-      ['channelInvites', '频道邀请列表'],
-      ['inviteCh', '邀请加入频道'],
-    ]
-  },
-  {
-    id: 'map',
-    title: '地图、卫星与航点',
-    items: [
-      ['map', '地图视图'],
-      ['mapStyle', '地图底图样式'],
-      ['sat', '卫星天空图'],
-      ['satList', '卫星列表'],
-      ['wptMap', '航点地图'],
-      ['wptList', '航点列表'],
-      ['wptNew', '新建航点'],
-      ['wptName', '编辑航点名称'],
-      ['wptNote', '编辑航点备注'],
-      ['iconPick', '选择航点图标'],
-      ['wptEdit', '编辑航点'],
-      ['wptShare', '分享航点'],
-      ['wptExp', '航点过期时间'],
-    ]
-  },
-  {
-    id: 'sos',
-    title: 'SOS 与联系人',
-    items: [
-      ['sos', 'SOS 紧急求救'],
-      ['people', '联系人列表'],
-      ['person', '联系人详情'],
-    ]
-  },
-  {
-    id: 'setup',
-    title: '系统设置、LoRa 与网络',
-    items: [
-      ['setup', '系统设置'],
-      ['lora', 'LoRa 参数'],
-      ['bwPick', '带宽选择'],
-      ['loraNum', 'LoRa 数值输入'],
-      ['regionPick', '频段区域选择'],
-      ['display', '显示与亮度'],
-      ['gps', 'GPS 设置'],
-      ['time', '时间与时区'],
-      ['tzPick', '时区选择'],
-      ['net', '网络与连接'],
-      ['wifiNet', 'Wi-Fi 列表'],
-      ['wifiPass', 'Wi-Fi 密码输入'],
-      ['wifiHidden', '连接隐藏 Wi-Fi'],
-      ['btPair', '蓝牙配对'],
-      ['storage', '存储与 SD 卡'],
-      ['admin', '管理与重置'],
-      ['devInfo', '设备信息'],
-      ['nameEdit', '修改设备名称'],
-    ]
-  },
-  {
-    id: 'tools',
-    title: '工具与多媒体',
-    items: [
-      ['music', '音乐播放器'],
-      ['playlist', '播放列表'],
-      ['torch', '手电筒'],
-      ['telemetry', '传感器遥测'],
-      ['telemetryCfg', '遥测设置'],
-      ['logs', '系统日志'],
-      ['terminal', '调试终端'],
-    ]
-  }
-];
-
-const DEMO_GROUP = {
-  id: 'demo',
-  title: '模拟与异常状态（来自调试菜单）',
-  isDemo: true,
-  items: [
-    ['sosFix', 'SOS · 仅坐标'],
-    ['sosOff', 'SOS · GPS 关闭'],
-    ['sosWait', 'SOS · 等待定位'],
-    ['sosLost', 'SOS · 定位丢失'],
-    ['sosAcc', 'SOS · 有精度数据'],
-    ['waiting', 'SOS · 等待发送样例'],
-    ['active', 'SOS · 周期发送样例'],
-    ['fail', 'SOS · 发送失败'],
-    ['sent', 'SOS · 发送成功'],
-    ['low51', 'SOS · 低电量提示'],
-    ['loading51', '地图 · 加载中'],
-    ['invalid51', '地图 · 瓦片错误'],
-    ['gps51', '地图 · 开启 GPS 定位'],
-    ['sky0', '卫星 · 无数据'],
-    ['sky1', '卫星 · 数据过期'],
-    ['timeout51', '联系人 · 请求超时'],
-    ['wifiType51', 'Wi-Fi · 有加密类型'],
-    ['musicLoad', 'Music · 加载中'],
-    ['musicError', 'Music · 读取错误'],
-    ['empty51', 'Music · 空目录'],
-    ['power51', 'Home · 外接供电'],
-    ['save', 'LoRa · 保存弹窗'],
-    ['restore', 'LoRa · 恢复弹窗'],
-    ['replace', 'LoRa · 切区弹窗'],
-    ['busy', 'LoRa · 忙碌弹窗'],
-    ['conflict', 'LoRa · 冲突弹窗'],
-    ['error', 'LoRa · 保存失败'],
-    ['sdFail51', '重置 · SD 写入失败'],
-    ['wpShared', '航点 · 获授权编辑'],
-  ]
-};
-
-let activeCat = 'all';
-let showDemo = false;
-let demoRendered = false;
-let allCards = [];
-
-const galleryEl = document.getElementById('gallery');
-const catBarEl = document.getElementById('catBar');
-const countBadgeEl = document.getElementById('countBadge');
-const searchInputEl = document.getElementById('searchInput');
-const toggleDemoBtn = document.getElementById('toggleDemoBtn');
-const modalEl = document.getElementById('modal');
-const modalFrame = document.getElementById('modalFrame');
-const modalTitle = document.getElementById('modalTitle');
-const modalKey = document.getElementById('modalKey');
-const modalExt = document.getElementById('modalExt');
-
-function buildProtoUrl(key, isDemo) {
-  const qs = (currentVer === 'v6.0' && currentTheme !== 'sage') ? `?theme=${encodeURIComponent(currentTheme)}` : '';
-  return isDemo ? `${SOURCE_URL}${qs}` : `${SOURCE_URL}${qs}#${encodeURIComponent(key)}`;
-}
-
-function openModal(key, label, isDemo) {
-  modalTitle.textContent = label;
-  modalKey.textContent = '#' + key;
-  const url = buildProtoUrl(key, isDemo);
-  modalExt.href = url;
-  modalFrame.src = url;
-  modalEl.classList.add('open');
-  if (isDemo) {
-    modalFrame.onload = () => {
-      try {
-        modalFrame.contentWindow.jump51(key);
-        modalFrame.contentWindow.render();
-      } catch (e) {}
+  <script>
+    const VERSIONS = {
+      'v6.0': 'index_v6.0.html',
+      'v5.2': 'index_v5.2.html',
+      'v5.1': 'index_v5.1_2026-12-18(1).html'
     };
-  } else {
-    modalFrame.onload = null;
-  }
-}
+    let currentVer = 'v6.0';
+    let currentTheme = 'sage';
+    let SOURCE_URL = VERSIONS[currentVer];
 
-function closeModal() {
-  modalEl.classList.remove('open');
-  modalFrame.src = 'about:blank';
-}
+    const GROUPS = [
+      {
+        id: 'boot',
+        title: '开机、锁屏与首次配置',
+        items: [
+          ['off', '关机 / 深睡'],
+          ['boot', '开机自检'],
+          ['lock', '锁屏界面'],
+          ['region', '首配 · 地区选择'],
+          ['device', '首配 · 设备角色'],
+          ['name', '首配 · 设备名称'],
+          ['lang', '首配 · 语言选择'],
+          ['done', '首配 · 完成'],
+        ]
+      },
+      {
+        id: 'home',
+        title: '桌面、应用与广播',
+        items: [
+          ['home', '首页桌面'],
+          ['apps', '应用列表'],
+          ['addTile', '添加桌面磁贴'],
+          ['advert', '节点广播 Advert'],
+        ]
+      },
+      {
+        id: 'chat',
+        title: '聊天、输入与频道管理',
+        items: [
+          ['chatList', '消息列表'],
+          ['chat', '聊天会话'],
+          ['compose', '消息输入'],
+          ['emoji', '表情选择'],
+          ['quick', '快捷消息'],
+          ['chd', '频道详情'],
+          ['cfm', '二次确认弹窗'],
+          ['share', '分享频道'],
+          ['qr', '频道二维码'],
+          ['keyEdit', '编辑频道密钥'],
+          ['keyNew', '新建频道密钥'],
+          ['newCh', '新建 / 重命名频道'],
+          ['channelInvites', '频道邀请列表'],
+          ['inviteCh', '邀请加入频道'],
+        ]
+      },
+      {
+        id: 'map',
+        title: '地图、卫星与航点',
+        items: [
+          ['map', '地图视图'],
+          ['mapStyle', '地图底图样式'],
+          ['sat', '卫星天空图'],
+          ['satList', '卫星列表'],
+          ['wptMap', '航点地图'],
+          ['wptList', '航点列表'],
+          ['wptNew', '新建航点'],
+          ['wptName', '编辑航点名称'],
+          ['wptNote', '编辑航点备注'],
+          ['iconPick', '选择航点图标'],
+          ['wptEdit', '编辑航点'],
+          ['wptShare', '分享航点'],
+          ['wptExp', '航点过期时间'],
+        ]
+      },
+      {
+        id: 'sos',
+        title: 'SOS 与联系人',
+        items: [
+          ['sos', 'SOS 紧急求救'],
+          ['people', '联系人列表'],
+          ['person', '联系人详情'],
+        ]
+      },
+      {
+        id: 'setup',
+        title: '系统设置、LoRa 与网络',
+        items: [
+          ['setup', '系统设置'],
+          ['lora', 'LoRa 参数'],
+          ['bwPick', '带宽选择'],
+          ['loraNum', 'LoRa 数值输入'],
+          ['regionPick', '频段区域选择'],
+          ['display', '显示与亮度'],
+          ['gps', 'GPS 设置'],
+          ['time', '时间与时区'],
+          ['tzPick', '时区选择'],
+          ['net', '网络与连接'],
+          ['wifiNet', 'Wi-Fi 列表'],
+          ['wifiPass', 'Wi-Fi 密码输入'],
+          ['wifiHidden', '连接隐藏 Wi-Fi'],
+          ['btPair', '蓝牙配对'],
+          ['storage', '存储与 SD 卡'],
+          ['admin', '管理与重置'],
+          ['devInfo', '设备信息'],
+          ['nameEdit', '修改设备名称'],
+        ]
+      },
+      {
+        id: 'tools',
+        title: '工具与多媒体',
+        items: [
+          ['music', '音乐播放器'],
+          ['playlist', '播放列表'],
+          ['torch', '手电筒'],
+          ['telemetry', '传感器遥测'],
+          ['telemetryCfg', '遥测设置'],
+          ['logs', '系统日志'],
+          ['terminal', '调试终端'],
+        ]
+      }
+    ];
 
-const clModal = document.getElementById('changelogModal');
-const clBtn = document.getElementById('changelogBtn');
-const clTabs = document.getElementById('clTabs');
+    const DEMO_GROUP = {
+      id: 'demo',
+      title: '模拟与异常状态（来自调试菜单）',
+      isDemo: true,
+      items: [
+        ['sosFix', 'SOS · 仅坐标'],
+        ['sosOff', 'SOS · GPS 关闭'],
+        ['sosWait', 'SOS · 等待定位'],
+        ['sosLost', 'SOS · 定位丢失'],
+        ['sosAcc', 'SOS · 有精度数据'],
+        ['waiting', 'SOS · 等待发送样例'],
+        ['active', 'SOS · 周期发送样例'],
+        ['fail', 'SOS · 发送失败'],
+        ['sent', 'SOS · 发送成功'],
+        ['low51', 'SOS · 低电量提示'],
+        ['loading51', '地图 · 加载中'],
+        ['invalid51', '地图 · 瓦片错误'],
+        ['gps51', '地图 · 开启 GPS 定位'],
+        ['sky0', '卫星 · 无数据'],
+        ['sky1', '卫星 · 数据过期'],
+        ['timeout51', '联系人 · 请求超时'],
+        ['wifiType51', 'Wi-Fi · 有加密类型'],
+        ['musicLoad', 'Music · 加载中'],
+        ['musicError', 'Music · 读取错误'],
+        ['empty51', 'Music · 空目录'],
+        ['power51', 'Home · 外接供电'],
+        ['save', 'LoRa · 保存弹窗'],
+        ['restore', 'LoRa · 恢复弹窗'],
+        ['replace', 'LoRa · 切区弹窗'],
+        ['busy', 'LoRa · 忙碌弹窗'],
+        ['conflict', 'LoRa · 冲突弹窗'],
+        ['error', 'LoRa · 保存失败'],
+        ['sdFail51', '重置 · SD 写入失败'],
+        ['wpShared', '航点 · 获授权编辑'],
+      ]
+    };
 
-function setChangelogTab(tabId) {
-  clTabs.querySelectorAll('button[data-cl]').forEach(b => b.classList.toggle('active', b.dataset.cl === tabId));
-  clModal.querySelectorAll('.cl-pane[data-pane]').forEach(p => p.classList.toggle('active', p.dataset.pane === tabId));
-  const body = clModal.querySelector('.cl-body');
-  if (body) body.scrollTop = 0;
-}
+    let activeCat = 'all';
+    let showDemo = false;
+    let demoRendered = false;
+    let allCards = [];
 
-function openChangelog(tabId) {
-  const target = tabId || (currentVer === 'v5.2' ? 'v5.2' : 'v6.0');
-  setChangelogTab(target);
-  clModal.classList.add('open');
-}
+    const galleryEl = document.getElementById('gallery');
+    const catBarEl = document.getElementById('catBar');
+    const countBadgeEl = document.getElementById('countBadge');
+    const searchInputEl = document.getElementById('searchInput');
+    const toggleDemoBtn = document.getElementById('toggleDemoBtn');
+    const modalEl = document.getElementById('modal');
+    const modalFrame = document.getElementById('modalFrame');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalKey = document.getElementById('modalKey');
+    const modalExt = document.getElementById('modalExt');
 
-function closeChangelog() {
-  clModal.classList.remove('open');
-}
-
-const themeSeg = document.getElementById('themeSeg');
-function applyGalleryTheme() {
-  const active = currentVer === 'v6.0';
-  if (themeSeg) themeSeg.style.display = active ? 'inline-flex' : 'none';
-  document.querySelectorAll('.g-viewport .screen').forEach(scr => {
-    if (active && currentTheme !== 'sage') scr.setAttribute('data-theme', currentTheme);
-    else scr.removeAttribute('data-theme');
-  });
-  const protoLink = document.getElementById('protoLink');
-  if (protoLink) {
-    protoLink.href = (active && currentTheme !== 'sage')
-      ? `${SOURCE_URL}?theme=${encodeURIComponent(currentTheme)}`
-      : SOURCE_URL;
-  }
-  document.querySelectorAll('.g-card').forEach(card => {
-    const a = card.querySelector('.g-card-open');
-    if (a && card.dataset.key) {
-      a.href = buildProtoUrl(card.dataset.key, card.dataset.demo === '1');
+    function buildProtoUrl(key, isDemo) {
+      const qs = (currentVer === 'v6.0' && currentTheme !== 'sage') ? `?theme=${encodeURIComponent(currentTheme)}` : '';
+      return isDemo ? `${SOURCE_URL}${qs}` : `${SOURCE_URL}${qs}#${encodeURIComponent(key)}`;
     }
-  });
-}
 
-if (themeSeg) {
-  themeSeg.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-theme]');
-    if (!btn || btn.dataset.theme === currentTheme) return;
-    currentTheme = btn.dataset.theme;
-    themeSeg.querySelectorAll('button[data-theme]').forEach(b => b.classList.toggle('active', b === btn));
-    applyGalleryTheme();
-  });
-}
-
-function syncVersionHeader() {
-  const titleEl = document.getElementById('galleryTitle');
-  if (titleEl) titleEl.textContent = `MeshCore ${currentVer} · 全部界面平铺总览`;
-  if (clBtn) {
-    clBtn.textContent = currentVer === 'v5.1' ? '版本改进说明' : `${currentVer} 改进说明`;
-  }
-  applyGalleryTheme();
-}
-
-clBtn.addEventListener('click', () => openChangelog());
-document.getElementById('clClose').addEventListener('click', closeChangelog);
-clModal.addEventListener('click', e => { if (e.target === clModal) closeChangelog(); });
-clTabs.addEventListener('click', e => {
-  const b = e.target.closest('button[data-cl]');
-  if (b) setChangelogTab(b.dataset.cl);
-});
-
-document.getElementById('modalClose').addEventListener('click', closeModal);
-modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
-window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    closeChangelog();
-    closeModal();
-  }
-});
-
-document.getElementById('zoomSeg').addEventListener('click', e => {
-  const btn = e.target.closest('button[data-k]');
-  if (!btn) return;
-  document.documentElement.style.setProperty('--g-k', btn.dataset.k);
-  document.querySelectorAll('#zoomSeg button').forEach(b => b.classList.toggle('active', b === btn));
-});
-
-document.getElementById('verSeg').addEventListener('click', e => {
-  const btn = e.target.closest('button[data-ver]');
-  if (!btn || btn.dataset.ver === currentVer) return;
-  currentVer = btn.dataset.ver;
-  SOURCE_URL = VERSIONS[currentVer];
-  document.getElementById('protoLink').href = SOURCE_URL;
-  document.querySelectorAll('#verSeg button').forEach(b => b.classList.toggle('active', b === btn));
-  syncVersionHeader();
-  demoRendered = false;
-  allCards = [];
-  galleryEl.innerHTML = `<div class="g-status" id="statusMsg">正在切换至 ${currentVer} 并重新渲染全部界面...</div>`;
-  srcFrame.src = SOURCE_URL + '?t=' + Date.now();
-});
-
-function buildCatBar() {
-  const groups = showDemo ? [...GROUPS, DEMO_GROUP] : GROUPS;
-  const total = groups.reduce((s, g) => s + g.items.length, 0);
-  const pills = [
-    `<button class="g-cat ${activeCat === 'all' ? 'active' : ''}" data-cat="all">全部 <span>${total}</span></button>`
-  ];
-  for (const g of groups) {
-    pills.push(
-      `<button class="g-cat ${activeCat === g.id ? 'active' : ''}" data-cat="${g.id}">${g.title} <span>${g.items.length}</span></button>`
-    );
-  }
-  catBarEl.innerHTML = pills.join('');
-}
-
-catBarEl.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-cat]');
-  if (!btn) return;
-  activeCat = btn.dataset.cat;
-  buildCatBar();
-  applyFilters();
-});
-
-searchInputEl.addEventListener('input', applyFilters);
-
-function applyFilters() {
-  const q = searchInputEl.value.trim().toLowerCase();
-  let visibleCount = 0;
-
-  document.querySelectorAll('.g-section').forEach(sec => {
-    const isDemoSec = sec.dataset.demo === '1';
-    if (isDemoSec && !showDemo) {
-      sec.style.display = 'none';
-      return;
+    function openModal(key, label, isDemo) {
+      modalTitle.textContent = label;
+      modalKey.textContent = '#' + key;
+      const url = buildProtoUrl(key, isDemo);
+      modalExt.href = url;
+      modalFrame.src = url;
+      modalEl.classList.add('open');
+      if (isDemo) {
+        modalFrame.onload = () => {
+          try {
+            modalFrame.contentWindow.jump51(key);
+            modalFrame.contentWindow.render();
+          } catch (e) { }
+        };
+      } else {
+        modalFrame.onload = null;
+      }
     }
-    if (activeCat !== 'all' && sec.dataset.cat !== activeCat) {
-      sec.style.display = 'none';
-      return;
+
+    function closeModal() {
+      modalEl.classList.remove('open');
+      modalFrame.src = 'about:blank';
     }
-    let secVisible = 0;
-    sec.querySelectorAll('.g-card').forEach(card => {
-      const hay = card.dataset.search;
-      const match = !q || hay.includes(q);
-      card.style.display = match ? '' : 'none';
-      if (match) {
-        secVisible++;
-        visibleCount++;
+
+    const clModal = document.getElementById('changelogModal');
+    const clBtn = document.getElementById('changelogBtn');
+    const clTabs = document.getElementById('clTabs');
+
+    function setChangelogTab(tabId) {
+      clTabs.querySelectorAll('button[data-cl]').forEach(b => b.classList.toggle('active', b.dataset.cl === tabId));
+      clModal.querySelectorAll('.cl-pane[data-pane]').forEach(p => p.classList.toggle('active', p.dataset.pane === tabId));
+      const body = clModal.querySelector('.cl-body');
+      if (body) body.scrollTop = 0;
+    }
+
+    function openChangelog(tabId) {
+      const target = tabId || (currentVer === 'v5.2' ? 'v5.2' : 'v6.0');
+      setChangelogTab(target);
+      clModal.classList.add('open');
+    }
+
+    function closeChangelog() {
+      clModal.classList.remove('open');
+    }
+
+    const themeSeg = document.getElementById('themeSeg');
+    function applyGalleryTheme() {
+      const active = currentVer === 'v6.0';
+      if (themeSeg) themeSeg.style.display = active ? 'inline-flex' : 'none';
+      document.querySelectorAll('.g-viewport .screen').forEach(scr => {
+        if (active && currentTheme !== 'sage') scr.setAttribute('data-theme', currentTheme);
+        else scr.removeAttribute('data-theme');
+      });
+      const protoLink = document.getElementById('protoLink');
+      if (protoLink) {
+        protoLink.href = (active && currentTheme !== 'sage')
+          ? `${SOURCE_URL}?theme=${encodeURIComponent(currentTheme)}`
+          : SOURCE_URL;
+      }
+      document.querySelectorAll('.g-card').forEach(card => {
+        const a = card.querySelector('.g-card-open');
+        if (a && card.dataset.key) {
+          a.href = buildProtoUrl(card.dataset.key, card.dataset.demo === '1');
+        }
+      });
+    }
+
+    if (themeSeg) {
+      themeSeg.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-theme]');
+        if (!btn || btn.dataset.theme === currentTheme) return;
+        currentTheme = btn.dataset.theme;
+        themeSeg.querySelectorAll('button[data-theme]').forEach(b => b.classList.toggle('active', b === btn));
+        applyGalleryTheme();
+      });
+    }
+
+    function syncVersionHeader() {
+      const titleEl = document.getElementById('galleryTitle');
+      if (titleEl) titleEl.textContent = `MeshCore ${currentVer} · 全部界面平铺总览`;
+      if (clBtn) {
+        clBtn.textContent = currentVer === 'v5.1' ? '版本改进说明' : `${currentVer} 改进说明`;
+      }
+      applyGalleryTheme();
+    }
+
+    clBtn.addEventListener('click', () => openChangelog());
+    document.getElementById('clClose').addEventListener('click', closeChangelog);
+    clModal.addEventListener('click', e => { if (e.target === clModal) closeChangelog(); });
+    clTabs.addEventListener('click', e => {
+      const b = e.target.closest('button[data-cl]');
+      if (b) setChangelogTab(b.dataset.cl);
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeChangelog();
+        closeModal();
       }
     });
-    sec.style.display = secVisible > 0 ? '' : 'none';
-  });
 
-  countBadgeEl.textContent = `显示 ${visibleCount} 个界面`;
-}
+    document.getElementById('zoomSeg').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-k]');
+      if (!btn) return;
+      document.documentElement.style.setProperty('--g-k', btn.dataset.k);
+      document.querySelectorAll('#zoomSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    });
 
-function captureScreen(win, key) {
-  win.jump51(key);
-  if (key === 'sat') {
-    // Ensure satellites are visible
-    try { win.setFix && win.setFix(1); } catch (e) {}
-  }
-  win.render();
-  const scr = win.document.getElementById('screen');
-  return {
-    html: scr.innerHTML,
-    className: scr.className
-  };
-}
+    document.getElementById('verSeg').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ver]');
+      if (!btn || btn.dataset.ver === currentVer) return;
+      currentVer = btn.dataset.ver;
+      SOURCE_URL = VERSIONS[currentVer];
+      document.getElementById('protoLink').href = SOURCE_URL;
+      document.querySelectorAll('#verSeg button').forEach(b => b.classList.toggle('active', b === btn));
+      syncVersionHeader();
+      demoRendered = false;
+      allCards = [];
+      galleryEl.innerHTML = `<div class="g-status" id="statusMsg">正在切换至 ${currentVer} 并重新渲染全部界面...</div>`;
+      srcFrame.src = SOURCE_URL + '?t=' + Date.now();
+    });
 
-function createCard(key, label, groupTitle, snap, isDemo) {
-  const card = document.createElement('div');
-  card.className = 'g-card';
-  card.dataset.key = key;
-  card.dataset.demo = isDemo ? '1' : '0';
-  card.dataset.search = `${key} ${label} ${groupTitle}`.toLowerCase();
+    function buildCatBar() {
+      const groups = showDemo ? [...GROUPS, DEMO_GROUP] : GROUPS;
+      const total = groups.reduce((s, g) => s + g.items.length, 0);
+      const pills = [
+        `<button class="g-cat ${activeCat === 'all' ? 'active' : ''}" data-cat="all">全部 <span>${total}</span></button>`
+      ];
+      for (const g of groups) {
+        pills.push(
+          `<button class="g-cat ${activeCat === g.id ? 'active' : ''}" data-cat="${g.id}">${g.title} <span>${g.items.length}</span></button>`
+        );
+      }
+      catBarEl.innerHTML = pills.join('');
+    }
 
-  const href = buildProtoUrl(key, isDemo);
-  const themeAttr = (currentVer === 'v6.0' && currentTheme !== 'sage') ? ` data-theme="${currentTheme}"` : '';
-  card.innerHTML = `
+    catBarEl.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cat]');
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      buildCatBar();
+      applyFilters();
+    });
+
+    searchInputEl.addEventListener('input', applyFilters);
+
+    function applyFilters() {
+      const q = searchInputEl.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      document.querySelectorAll('.g-section').forEach(sec => {
+        const isDemoSec = sec.dataset.demo === '1';
+        if (isDemoSec && !showDemo) {
+          sec.style.display = 'none';
+          return;
+        }
+        if (activeCat !== 'all' && sec.dataset.cat !== activeCat) {
+          sec.style.display = 'none';
+          return;
+        }
+        let secVisible = 0;
+        sec.querySelectorAll('.g-card').forEach(card => {
+          const hay = card.dataset.search;
+          const match = !q || hay.includes(q);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            secVisible++;
+            visibleCount++;
+          }
+        });
+        sec.style.display = secVisible > 0 ? '' : 'none';
+      });
+
+      countBadgeEl.textContent = `显示 ${visibleCount} 个界面`;
+    }
+
+    function captureScreen(win, key) {
+      win.jump51(key);
+      if (key === 'sat') {
+        // Ensure satellites are visible
+        try { win.setFix && win.setFix(1); } catch (e) { }
+      }
+      win.render();
+      const scr = win.document.getElementById('screen');
+      return {
+        html: scr.innerHTML,
+        className: scr.className
+      };
+    }
+
+    function createCard(key, label, groupTitle, snap, isDemo) {
+      const card = document.createElement('div');
+      card.className = 'g-card';
+      card.dataset.key = key;
+      card.dataset.demo = isDemo ? '1' : '0';
+      card.dataset.search = `${key} ${label} ${groupTitle}`.toLowerCase();
+
+      const href = buildProtoUrl(key, isDemo);
+      const themeAttr = (currentVer === 'v6.0' && currentTheme !== 'sage') ? ` data-theme="${currentTheme}"` : '';
+      card.innerHTML = `
     <div class="g-card-head">
       <div class="g-card-title">
         <span class="g-card-name" title="${label}">${label}</span>
@@ -1428,111 +1558,111 @@ function createCard(key, label, groupTitle, snap, isDemo) {
       <div class="${snap.className}"${themeAttr}>${snap.html}</div>
     </div>
   `;
-  card.querySelector('.g-viewport').addEventListener('click', () => openModal(key, label, isDemo));
-  return card;
-}
+      card.querySelector('.g-viewport').addEventListener('click', () => openModal(key, label, isDemo));
+      return card;
+    }
 
-function renderGroup(win, group) {
-  const sec = document.createElement('section');
-  sec.className = 'g-section';
-  sec.dataset.cat = group.id;
-  if (group.isDemo) sec.dataset.demo = '1';
+    function renderGroup(win, group) {
+      const sec = document.createElement('section');
+      sec.className = 'g-section';
+      sec.dataset.cat = group.id;
+      if (group.isDemo) sec.dataset.demo = '1';
 
-  sec.innerHTML = `
+      sec.innerHTML = `
     <div class="g-sec-head">
       <h2>${group.title}</h2>
       <span class="g-sec-sub">${group.items.length} 个界面</span>
     </div>
     <div class="g-grid"></div>
   `;
-  const grid = sec.querySelector('.g-grid');
-  for (const [key, label] of group.items) {
-    try {
-      const snap = captureScreen(win, key);
-      const card = createCard(key, label, group.title, snap, !!group.isDemo);
-      grid.appendChild(card);
-      allCards.push(card);
-    } catch (err) {
-      console.warn('Render failed for', key, err);
-    }
-  }
-  galleryEl.appendChild(sec);
-}
-
-toggleDemoBtn.addEventListener('click', () => {
-  showDemo = !showDemo;
-  toggleDemoBtn.classList.toggle('active', showDemo);
-  toggleDemoBtn.textContent = showDemo ? '隐藏模拟/异常态' : '显示模拟/异常态';
-  if (!showDemo && activeCat === 'demo') activeCat = 'all';
-
-  if (showDemo && !demoRendered) {
-    demoRendered = true;
-    const win = document.getElementById('srcFrame').contentWindow;
-    renderGroup(win, DEMO_GROUP);
-  }
-  buildCatBar();
-  applyFilters();
-});
-
-const srcFrame = document.getElementById('srcFrame');
-srcFrame.src = SOURCE_URL + '?t=' + Date.now();
-srcFrame.addEventListener('load', async () => {
-  let win, doc;
-  try {
-    win = srcFrame.contentWindow;
-    doc = srcFrame.contentDocument;
-    if (!doc || !win.render || !win.jump51) throw new Error('Prototype API unavailable');
-  } catch (err) {
-    document.getElementById('statusMsg').innerHTML =
-      '无法读取原型页面。请通过本地服务器链接（如 <a style="color:#C3F04B" href="http://localhost:8080/all-screens.html">http://localhost:8080/all-screens.html</a>）访问，不要直接用 file:// 双击打开。';
-    return;
-  }
-
-  // Remove previously cloned prototype styles before injecting the active version's styles
-  document.querySelectorAll('head style[data-proto-style]').forEach(s => s.remove());
-  const baseStyle = document.getElementById('gallery-base-style');
-  doc.querySelectorAll('head style').forEach(st => {
-    const clone = document.createElement('style');
-    clone.setAttribute('data-proto-style', currentVer);
-    clone.textContent = st.textContent;
-    document.head.insertBefore(clone, baseStyle);
-  });
-
-  if (doc.fonts && doc.fonts.ready) {
-    await doc.fonts.ready;
-  }
-  if (document.fonts && document.fonts.ready) {
-    await document.fonts.ready;
-  }
-
-  // Discover any extra views not explicitly listed in GROUPS
-  const known = new Set(GROUPS.flatMap(g => g.items.map(i => i[0])));
-  const sceneSelect = doc.getElementById('scene51');
-  if (sceneSelect) {
-    const extras = [];
-    for (const opt of sceneSelect.options) {
-      if (opt.value && opt.value === opt.text && !known.has(opt.value)) {
-        extras.push([opt.value, opt.value]);
+      const grid = sec.querySelector('.g-grid');
+      for (const [key, label] of group.items) {
+        try {
+          const snap = captureScreen(win, key);
+          const card = createCard(key, label, group.title, snap, !!group.isDemo);
+          grid.appendChild(card);
+          allCards.push(card);
+        } catch (err) {
+          console.warn('Render failed for', key, err);
+        }
       }
+      galleryEl.appendChild(sec);
     }
-    if (extras.length) {
-      GROUPS.push({ id: 'other', title: '其他界面', items: extras });
-    }
-  }
 
-  galleryEl.innerHTML = '';
-  for (const group of GROUPS) {
-    renderGroup(win, group);
-  }
-  if (showDemo) {
-    demoRendered = true;
-    renderGroup(win, DEMO_GROUP);
-  }
+    toggleDemoBtn.addEventListener('click', () => {
+      showDemo = !showDemo;
+      toggleDemoBtn.classList.toggle('active', showDemo);
+      toggleDemoBtn.textContent = showDemo ? '隐藏模拟/异常态' : '显示模拟/异常态';
+      if (!showDemo && activeCat === 'demo') activeCat = 'all';
 
-  buildCatBar();
-  applyFilters();
-});
-</script>
+      if (showDemo && !demoRendered) {
+        demoRendered = true;
+        const win = document.getElementById('srcFrame').contentWindow;
+        renderGroup(win, DEMO_GROUP);
+      }
+      buildCatBar();
+      applyFilters();
+    });
+
+    const srcFrame = document.getElementById('srcFrame');
+    srcFrame.src = SOURCE_URL + '?t=' + Date.now();
+    srcFrame.addEventListener('load', async () => {
+      let win, doc;
+      try {
+        win = srcFrame.contentWindow;
+        doc = srcFrame.contentDocument;
+        if (!doc || !win.render || !win.jump51) throw new Error('Prototype API unavailable');
+      } catch (err) {
+        document.getElementById('statusMsg').innerHTML =
+          '无法读取原型页面。请通过本地服务器链接（如 <a style="color:#C3F04B" href="http://localhost:8080/all-screens.html">http://localhost:8080/all-screens.html</a>）访问，不要直接用 file:// 双击打开。';
+        return;
+      }
+
+      // Remove previously cloned prototype styles before injecting the active version's styles
+      document.querySelectorAll('head style[data-proto-style]').forEach(s => s.remove());
+      const baseStyle = document.getElementById('gallery-base-style');
+      doc.querySelectorAll('head style').forEach(st => {
+        const clone = document.createElement('style');
+        clone.setAttribute('data-proto-style', currentVer);
+        clone.textContent = st.textContent;
+        document.head.insertBefore(clone, baseStyle);
+      });
+
+      if (doc.fonts && doc.fonts.ready) {
+        await doc.fonts.ready;
+      }
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      // Discover any extra views not explicitly listed in GROUPS
+      const known = new Set(GROUPS.flatMap(g => g.items.map(i => i[0])));
+      const sceneSelect = doc.getElementById('scene51');
+      if (sceneSelect) {
+        const extras = [];
+        for (const opt of sceneSelect.options) {
+          if (opt.value && opt.value === opt.text && !known.has(opt.value)) {
+            extras.push([opt.value, opt.value]);
+          }
+        }
+        if (extras.length) {
+          GROUPS.push({ id: 'other', title: '其他界面', items: extras });
+        }
+      }
+
+      galleryEl.innerHTML = '';
+      for (const group of GROUPS) {
+        renderGroup(win, group);
+      }
+      if (showDemo) {
+        demoRendered = true;
+        renderGroup(win, DEMO_GROUP);
+      }
+
+      buildCatBar();
+      applyFilters();
+    });
+  </script>
 </body>
-</html>
 
+</html>
