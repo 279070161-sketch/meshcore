@@ -333,6 +333,9 @@ License: GPL-2+
 }
 :root[data-theme="light"] .screen .boot, .screen[data-theme="light"] .boot{background:#111111!important;color:#FFFFFF!important}
 :root[data-theme="light"] .screen .boot span, .screen[data-theme="light"] .boot span{color:#D5D9E0}
+:root[data-theme="light"] .screen .boot .boot-pill, .screen[data-theme="light"] .boot .boot-pill{background:#2A2D34!important;color:#FFFFFF!important}
+:root[data-theme="light"] .screen .boot .boot-track, .screen[data-theme="light"] .boot .boot-track{background:#262930!important}
+:root[data-theme="light"] .screen .boot .bootbar, .screen[data-theme="light"] .boot .bootbar{background:#FFFFFF!important}
 :root[data-theme="light"] .screen .tab, .screen[data-theme="light"] .tab,
 :root[data-theme="light"] .screen .mseg, .screen[data-theme="light"] .mseg{background:#FFFFFF;box-shadow:inset 0 0 0 1px #D8DCE3}
 :root[data-theme="light"] .screen .tab .it:not(.on), .screen[data-theme="light"] .tab .it:not(.on),
@@ -3639,10 +3642,10 @@ function vBoot(){
         <img alt="MeshCore" src="assets/images/meshcore-logo.png"
           style="position:absolute;left:0;top:0;width:152px;height:19px;display:block"></div>
       <div style="display:flex;align-items:center;gap:6px">
-        <span style="background:var(--lime);color:var(--on-lime);padding:1px 7px;border-radius:999px;line-height:16px">L2 PRO</span>
+        <span class="boot-pill" style="background:var(--lime);color:var(--on-lime);padding:1px 7px;border-radius:999px;line-height:16px">L2 PRO</span>
         <span style="color:var(--inv-t2);line-height:16px">v6.0</span>
       </div>
-      <div style="width:128px;height:8px;border-radius:999px;background:var(--ink-s2);padding:2px;margin-top:4px;overflow:hidden">
+      <div class="boot-track" style="width:128px;height:8px;border-radius:999px;background:var(--ink-s2);padding:2px;margin-top:4px;overflow:hidden">
         <div class="bootbar" style="border-radius:999px"></div>
       </div>
     </div>
