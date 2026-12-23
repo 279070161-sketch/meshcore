@@ -248,6 +248,9 @@ License: GPL-2+
 
   /* Brand & Semantic Accents */
   --lime:#C5EB2B;        /* Acid Lemon-Lime Hero / CTA (RGB565: 0xC745) */
+  --on-lime:#0F110D;     /* Foreground Ink on --lime */
+  --on-lime-sub:#2D360C; /* Secondary Ink on --lime */
+  --on-lime-muted:#96B81A;/* Muted bar fill on --lime */
   --ac:#4D6B06;          /* Warm Olive-Lime Ink (same hue as #C5EB2B) */
   --lime-bg:#EBF5BE;     /* Soft Lime Tint */
   --lime-bd:#9BBF18;
@@ -269,6 +272,88 @@ License: GPL-2+
   --r-xs:2px;--r-sm:4px;--r-md:5px;--r-lg:8px;--r-pill:999px;
   --k:2;
 }
+
+/* Theme 1: Dark Bento (Obsidian Tactical + Acid Lime) */
+:root[data-theme="dark"], .screen[data-theme="dark"]{
+  --bg:#0B0E09;--bg-bar:#141911;--s1:#171C13;--s2:#22291C;--s3:#2F3827;
+  --ink-bg:#21281B;--ink-s2:#2B3423;--ink-bd:#3E4A33;
+  --ln:#252D1E;--bd1:#35402B;--bd2:#4D5C3E;
+  --t1:#F4F6EE;--t2:#B2BBA4;--t3:#848E76;
+  --inv-t1:#F4F6EE;--inv-t2:#A0AA92;
+  --lime:#C5EB2B;--on-lime:#0F110D;--on-lime-sub:#2D360C;--on-lime-muted:#96B81A;
+  --ac:#C5EB2B;--lime-bg:#242E12;--lime-bd:#5B7519;
+  --ok:#C5EB2B;--ok-inv:#C5EB2B;
+  --wa:#FFC24D;--wa-inv:#FFC24D;--wa-bg:#2D220D;--wa-bd:#6B4F19;
+  --er:#FF5A45;--er-bg:#331511;--er-bd:#7A2B20;--er-tx:#FFB4A8;
+  --in:#6EC2F5;--paper:#171C13;--map:#1D2418;
+}
+:root[data-theme="dark"] .screen .tab, .screen[data-theme="dark"] .tab{background:#141911;box-shadow:inset 0 0 0 1px #2A3322}
+:root[data-theme="dark"] .screen .boot, .screen[data-theme="dark"] .boot,
+:root[data-theme="dark"] .screen .lock, .screen[data-theme="dark"] .lock,
+:root[data-theme="dark"] .screen .term, .screen[data-theme="dark"] .term{background:#060805!important}
+:root[data-theme="dark"] .screen .tgl:not(.off), .screen[data-theme="dark"] .tgl:not(.off){background:#0B0E09;box-shadow:inset 0 0 0 1px #3B4730}
+:root[data-theme="dark"] .screen .track .fill, .screen[data-theme="dark"] .track .fill,
+:root[data-theme="dark"] .screen .timeout-rail b, .screen[data-theme="dark"] .timeout-rail b{background:#0B0E09}
+:root[data-theme="dark"] .screen .road-h, .screen[data-theme="dark"] .road-h,
+:root[data-theme="dark"] .screen .road-v, .screen[data-theme="dark"] .road-v{background:#2D3626}
+:root[data-theme="dark"] .screen .tile.empty, .screen[data-theme="dark"] .tile.empty{background:rgba(255,255,255,.04)}
+:root[data-theme="dark"] .screen .bub.mine, .screen[data-theme="dark"] .bub.mine{background:#242E1B}
+:root[data-theme="dark"] .screen .hstats, .screen[data-theme="dark"] .hstats{background:#0C0F0A}
+
+/* Theme 2: Crisp Light Bento (Bright Sunlit Mist, fixes muddy gray bg) */
+:root[data-theme="light"], .screen[data-theme="light"]{
+  --bg:#EDF0E9;--bg-bar:#12150F;--s1:#FFFFFF;--s2:#E3E7DD;--s3:#CFD5C7;
+  --ink-bg:#12150F;--ink-s2:#1F241B;--ink-bd:#32392B;
+  --ln:#DCE1D5;--bd1:#C4CBB9;--bd2:#919A85;
+  --t1:#11140E;--t2:#4A5243;--t3:#6A7362;
+  --inv-t1:#FFFFFF;--inv-t2:#A0A897;
+  --lime:#C5EB2B;--on-lime:#0F110D;--on-lime-sub:#2D360C;--on-lime-muted:#96B81A;
+  --ac:#4D6B06;--lime-bg:#EFF8C8;--lime-bd:#9BBF18;
+  --ok:#4D6B06;--ok-inv:#C5EB2B;
+  --wa:#B86B00;--wa-inv:#FFC24D;--wa-bg:#FFF4D9;--wa-bd:#E5B95C;
+  --er:#FF4D38;--er-bg:#FDE7E3;--er-bd:#F5ABA0;--er-tx:#B82210;
+  --in:#1B6FA8;--paper:#FFFFFF;--map:#F4F6F0;
+}
+
+/* Theme 3: Purple Bento (Pantone 2083 C #985FC7 · RGB565: 0x9AFB) */
+:root[data-theme="purple"], .screen[data-theme="purple"]{
+  --bg:#ECE8F3;--bg-bar:#171220;--s1:#FFFFFF;--s2:#E2DCEB;--s3:#CFC6DC;
+  --ink-bg:#171220;--ink-s2:#251E33;--ink-bd:#3B3150;
+  --ln:#D9D1E5;--bd1:#BEB4CF;--bd2:#8E80A6;
+  --t1:#171220;--t2:#4E465E;--t3:#736A85;
+  --inv-t1:#FBF9FF;--inv-t2:#ACA1C2;
+  --lime:#985FC7;--on-lime:#FFFFFF;--on-lime-sub:#EFE5FA;--on-lime-muted:#B88CE0;
+  --ac:#6E389E;--lime-bg:#EFE5FA;--lime-bd:#B98DE0;
+  --ok:#6E389E;--ok-inv:#CFA3F5;
+  --wa:#B86B00;--wa-inv:#FFC24D;--wa-bg:#FFF3D6;--wa-bd:#E5B95C;
+  --er:#E8455C;--er-bg:#FDE6EA;--er-bd:#F2A3B0;--er-tx:#A81E34;
+  --in:#3B6FD8;--paper:#FFFFFF;--map:#F2EFF7;
+}
+:root[data-theme="purple"] .screen .hrow i, .screen[data-theme="purple"] .hrow i,
+:root[data-theme="purple"] .screen .fbtn, .screen[data-theme="purple"] .fbtn,
+:root[data-theme="purple"] .screen .mzoom2>div, .screen[data-theme="purple"] .mzoom2>div,
+:root[data-theme="purple"] .screen .snack i, .screen[data-theme="purple"] .snack i,
+:root[data-theme="purple"] .screen .term .p, .screen[data-theme="purple"] .term .p{color:#CFA3F5}
+:root[data-theme="purple"] .screen .lnk, .screen[data-theme="purple"] .lnk{background:repeating-linear-gradient(90deg,#6E389E 0 4px,transparent 4px 8px)}
+
+/* Theme 4: Cool Gray 2U Bento (PANTONE Cool Gray 2U #CACAC8 · RGB565: 0xCE59) */
+:root[data-theme="gray"], .screen[data-theme="gray"]{
+  --bg:#CACAC8;--bg-bar:#141515;--s1:#F8F8F7;--s2:#E6E6E4;--s3:#D6D6D4;
+  --ink-bg:#141515;--ink-s2:#232424;--ink-bd:#373939;
+  --ln:#D4D4D2;--bd1:#B3B3B0;--bd2:#878885;
+  --t1:#141515;--t2:#4F504E;--t3:#6F706E;
+  --inv-t1:#F8F8F7;--inv-t2:#A3A4A1;
+  --lime:#C5EB2B;--on-lime:#141515;--on-lime-sub:#333E0A;--on-lime-muted:#96B81A;
+  --ac:#4D6B06;--lime-bg:#ECF5C4;--lime-bd:#9BBF18;
+  --ok:#4D6B06;--ok-inv:#C5EB2B;
+  --wa:#B86B00;--wa-inv:#FFC24D;--wa-bg:#FFF3D6;--wa-bd:#E5B95C;
+  --er:#FF4D38;--er-bg:#FDE7E3;--er-bd:#F5ABA0;--er-tx:#B82210;
+  --in:#1B6FA8;--paper:#F8F8F7;--map:#EFEFED;
+}
+.theme-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.theme-chip{height:28px;border-radius:7px;border:1px solid #2F3722;background:#171C11;color:#C9D0B9;font-size:10.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
+.theme-chip i{width:8px;height:8px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.28);flex:none}
+.theme-chip.on{border-color:var(--lime);background:#222A19;color:#F4F6EC}
 *{box-sizing:border-box}
 
 /* 900-nit IPS 1-bit Pixel Font + 1px Integer Letter-Spacing */
@@ -332,13 +417,13 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .tb .quick-keyboard{width:30px;height:28px;display:grid;place-items:center;position:relative;
   padding:0;border:none;border-radius:14px;background:var(--ink-bg);color:var(--lime);cursor:pointer}
 .tb .quick-keyboard::after{content:"";position:absolute;inset:-5px -4px}
-.tb .quick-keyboard:active{background:var(--lime);color:var(--t1)}
+.tb .quick-keyboard:active{background:var(--lime);color:var(--on-lime)}
 
 /* Concentric Floating Obsidian Bottom Tab Dock (36px, 3px inset -> 30px active lime pill, r:12/9) */
 .tab{height:36px;flex:none;margin:0 8px 8px;border-radius:var(--r-lg);display:flex;gap:3px;padding:3px;background:var(--ink-bg)}
 .tab .it{flex:1;height:30px;display:flex;align-items:center;justify-content:center;color:#8F9786;position:relative;cursor:pointer;border-radius:var(--r-md)}
 .tab .it i{--icon-size:18;--pixel-font:MeshPixel16;font-size:16px;line-height:18px}
-.tab .it.on{color:var(--ink-bg);background:var(--lime)}
+.tab .it.on{color:var(--on-lime);background:var(--lime)}
 .tab .it:active{background:var(--ink-s2)}
 .tab .it.on:active{background:var(--lime)}
 .dot{position:absolute;top:1px;right:5px;min-width:16px;height:16px;border-radius:var(--r-pill);background:var(--er);color:#FFFFFF;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;text-align:center;padding:0 3px;display:flex;align-items:center;justify-content:center}
@@ -395,7 +480,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 /* Bento Buttons */
 .btn{height:36px;flex:none;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;gap:6px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;background:var(--s1);color:var(--t1);border:none;cursor:pointer}
 .btn:active{transform:translateY(1px);background:var(--s2)}
-.btn.pri{background:var(--lime);color:var(--t1);border:none}
+.btn.pri{background:var(--lime);color:var(--on-lime);border:none}
 .btn.dan{background:var(--er);color:#FFFFFF;border:none}
 .btn.dis{background:var(--s3);color:var(--t3);border:none}
 .btn.sm{height:32px;border-radius:var(--r-md);--icon-size:12;--pixel-font:MeshPixel14;font-size:14px}
@@ -405,16 +490,16 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .kb.sm .key{height:22px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px}
 .kr{display:flex;gap:3px;justify-content:center}
 .key{width:29px;height:26px;flex:none;border-radius:var(--r-sm);background:var(--s1);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--t1);cursor:pointer;user-select:none}
-.key:active{background:var(--lime);color:var(--t1)}
+.key:active{background:var(--lime);color:var(--on-lime)}
 .key.xs{width:27px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--t1)}
 .key.fn{background:var(--ink-bg);color:var(--inv-t1);--icon-size:12;--pixel-font:MeshPixel14;font-size:14px}
-.key.fn.on{background:var(--lime);color:var(--t1)}
+.key.fn.on{background:var(--lime);color:var(--on-lime)}
 .key.sh,.key.bs{width:35px}
 .key.k4{width:43px}
 .key.k5{width:64px}
 .key.sp{flex:1;min-width:68px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--t2)}
 .key.w2{width:64px}.key.w3{width:98px}
-.key.pri{background:var(--lime);color:var(--t1);width:90px}
+.key.pri{background:var(--lime);color:var(--on-lime);width:90px}
 
 /* Quick Chips & Input Field */
 .qc{height:28px;border-radius:var(--r-pill);background:var(--s1);border:none;display:flex;align-items:center;
@@ -448,7 +533,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .bub .mtxt.open{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:hidden}
 .bub .meta{display:flex;align-items:center;gap:6px;width:100%}
 .bub .more{display:none;margin:-2px -2px -2px auto;padding:2px 5px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;
-  color:var(--t1);cursor:pointer;border-radius:var(--r-xs);background:var(--lime)}
+  color:var(--on-lime);cursor:pointer;border-radius:var(--r-xs);background:var(--lime)}
 .bub .more.on{display:block}
 .bub[data-act]{cursor:pointer}
 .micro{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;color:var(--t2)}
@@ -470,8 +555,8 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
   color:var(--lime);--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;display:flex;align-items:center;gap:3px;white-space:nowrap}
 .appi.lime{background:var(--lime)}
 .appi.lime .sq{background:transparent}
-.appi.lime .sq i{color:var(--t1)}
-.appi.lime em{color:var(--t1)}
+.appi.lime .sq i{color:var(--on-lime)}
+.appi.lime em{color:var(--on-lime)}
 .appi em{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;font-style:normal;color:var(--t1);text-align:center;white-space:nowrap}
 
 /* Telemetry Reading Cards */
@@ -482,11 +567,11 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 /* Home Bento Layout: Acid Lime Hero + Concentric Obsidian Stats Pill + Paper White Shortcut Tiles */
 .hinner{padding:8px 8px 6px;display:flex;flex-direction:column;gap:6px}
 .hinfo{flex:none;height:100px;border-radius:var(--r-lg);background:var(--lime);border:none;
-  display:flex;align-items:center;padding:8px 10px;gap:8px;color:var(--t1)}
-.hclock{--pixel-font:MeshPixel48;font-size:48px;line-height:46px;color:var(--t1)}
-.hclock-sm{--icon-size:24;--pixel-font:MeshPixel24;font-size:24px;line-height:22px;color:var(--t1)}
-.clock-period{--pixel-font:MeshPixel14;font-size:14px;line-height:18px;margin-left:3px;color:#2D360C}
-.hsub{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:18px;color:#2D360C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  display:flex;align-items:center;padding:8px 10px;gap:8px;color:var(--on-lime)}
+.hclock{--pixel-font:MeshPixel48;font-size:48px;line-height:46px;color:var(--on-lime)}
+.hclock-sm{--icon-size:24;--pixel-font:MeshPixel24;font-size:24px;line-height:22px;color:var(--on-lime)}
+.clock-period{--pixel-font:MeshPixel14;font-size:14px;line-height:18px;margin-left:3px;color:var(--on-lime-sub)}
+.hsub{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:18px;color:var(--on-lime-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hstats{margin-left:auto;display:flex;flex-direction:column;gap:3px;align-items:flex-end;justify-content:center;flex:none;
   background:var(--ink-bg);color:var(--inv-t1);border-radius:var(--r-md);padding:6px 8px;height:84px}
 .hrow{display:flex;align-items:center;gap:5px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;color:var(--inv-t1);white-space:nowrap}
@@ -527,7 +612,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .mbtn{width:28px;height:28px;border-radius:var(--r-sm);background:var(--ink-bg);border:none;
   display:flex;align-items:center;justify-content:center;color:var(--inv-t1);--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;cursor:pointer}
 .mbtn:active{background:var(--ink-s2)}
-.mbtn.mid{background:var(--lime);color:var(--ink-bg);--icon-size:12;--pixel-font:MeshPixel14;font-size:14px}
+.mbtn.mid{background:var(--lime);color:var(--on-lime);--icon-size:12;--pixel-font:MeshPixel14;font-size:14px}
 .mbtn.mid:active{background:#D6FF66}
 .mzoom2{width:32px;border-radius:var(--r-md);background:var(--ink-bg);border:none;
   overflow:hidden;display:flex;flex-direction:column}
@@ -542,7 +627,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .snack span.txt{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:18px;color:var(--inv-t1);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .snack span.dis{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--inv-t2);flex:none}
 .toast{position:absolute;left:8px;right:8px;bottom:8px;height:40px;border-radius:var(--r-lg);background:var(--ink-bg);border:none;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;z-index:6}
-.toast .u{width:76px;height:28px;border-radius:var(--r-md);background:var(--lime);color:var(--ink-bg);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;cursor:pointer}
+.toast .u{width:76px;height:28px;border-radius:var(--r-md);background:var(--lime);color:var(--on-lime);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;cursor:pointer}
 
 .fmt{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;color:var(--t1);background:var(--s2);border-radius:var(--r-xs);padding:1px 5px}
 .bad{--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;color:#FFFFFF;background:var(--er);border-radius:var(--r-xs);padding:1px 5px}
@@ -562,10 +647,10 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 
 .lk{display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);background:var(--s1);
   border:none;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--t1);cursor:pointer}
-.lk:active{background:var(--lime);color:var(--t1)}
+.lk:active{background:var(--lime);color:var(--on-lime)}
 .step{display:flex;gap:6px;align-items:center;flex:none;margin-left:auto}
 .step b{width:34px;height:32px;border-radius:var(--r-md);background:var(--s2);border:none;color:var(--t1);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;cursor:pointer}
-.step b:active{background:var(--lime);color:var(--t1)}
+.step b:active{background:var(--lime);color:var(--on-lime)}
 .step span{width:64px;height:32px;border-radius:var(--r-md);background:var(--s1);border:none;color:var(--t1);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;white-space:nowrap}
 
 /* Sliders & Steppers */
@@ -679,7 +764,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .orb{position:absolute;border-radius:50%;border:1px solid var(--ink-bd)}
 .star{position:absolute;width:14px;height:14px;display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;color:var(--er)}
 .star.old{color:#5A6252}
-.cen{position:absolute;width:30px;height:30px;border-radius:var(--r-pill);background:var(--lime);border:2px solid var(--inv-t1);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--ink-bg)}
+.cen{position:absolute;width:30px;height:30px;border-radius:var(--r-pill);background:var(--lime);border:2px solid var(--inv-t1);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--on-lime)}
 .skyfoot{position:absolute;left:0;right:0;bottom:0;height:28px;background:var(--ink-s2);border-top:1px solid var(--ink-bd);display:flex;align-items:center;justify-content:center;gap:8px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--inv-t1)}
 .bars{display:flex;align-items:flex-end;gap:2px;height:14px}
 .bars b{width:6px;border-radius:1px;display:block}
@@ -690,7 +775,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .sheet p{margin:0;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;color:var(--t2)}
 .sheet .two{display:flex;gap:6px}
 .sheet .two .btn{flex:1;height:38px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;background:var(--s2);color:var(--t1)}
-.sheet .two .btn.pri{background:var(--lime);color:var(--t1)}
+.sheet .two .btn.pri{background:var(--lime);color:var(--on-lime)}
 .sheet .two .btn.dan{background:var(--er);color:#FFFFFF}
 .mask{position:absolute;inset:0;background:rgba(15,17,13,.62);z-index:7}
 
@@ -740,7 +825,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
   --icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--inv-t2);cursor:pointer}
 .mseg-i i{--icon-size:10;--pixel-font:MeshPixel10;font-size:10px}
 .mseg-i .fa-satellite-dish{--icon-size:12}
-.mseg-i.on{background:var(--lime);color:var(--ink-bg)}
+.mseg-i.on{background:var(--lime);color:var(--on-lime)}
 .mseg-i:active{background:var(--ink-s2)}
 .mseg-i.on:active{background:var(--lime)}
 
@@ -792,14 +877,14 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .m51>div{flex:1;border-radius:var(--r-md);line-height:24px;color:var(--t2);cursor:pointer}
 .m51 .on{background:var(--ink-bg);color:var(--inv-t1)}
 .freq51{padding:0;background:none;border:none}.freq51>div{background:var(--s1);border:none;border-radius:var(--r-md);color:var(--t1)}.freq51 .on{background:var(--ink-bg);color:var(--lime)}
-.save51,.choices51 .primary51{background:var(--lime);color:var(--t1)}
+.save51,.choices51 .primary51{background:var(--lime);color:var(--on-lime)}
 .save51{padding:4px 14px;border-radius:var(--r-pill)}
 .shade51{position:absolute;inset:0;background:rgba(15,17,13,.62);z-index:80}
 .panel51{position:absolute;inset:auto 8px 8px;background:var(--s1);color:var(--t1);border:none;border-radius:var(--r-lg);padding:10px 11px;height:184px}
 .params51{background:var(--ink-bg);border:none;border-radius:var(--r-md);padding:6px 8px;margin:6px 0 4px;color:var(--lime)}
 .choices51{position:absolute;bottom:10px;left:10px;right:10px;gap:6px}
 .choices51>div{flex:1;line-height:36px;border-radius:var(--r-md);border:none;background:var(--s2);color:var(--t1)}
-.choices51 .primary51{background:var(--lime);color:var(--t1)}
+.choices51 .primary51{background:var(--lime);color:var(--on-lime)}
 .choices51 [data-act="radio51:discard"]{color:#FFFFFF;background:var(--er)}
 #scene51{width:100%;padding:7px;background:#22291e;color:#eef5dd;border:1px solid #536347;border-radius:7px}
 #sosBtn span{white-space:nowrap}
@@ -818,6 +903,13 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
     <div class="brand"><i></i>MeshCore v6.0 · Bento 高对比视觉系统</div>
     <h1>Wio Tracker L2 Pro</h1>
     <p class="sub">320×240 · 3.2&quot; IPS · 125 ppi<br>离线演示 · 所有收发仅在本页模拟。</p>
+    <div class="theme-pick" id="themePick" title="切换 v6.0 配色方案">
+      <button class="theme-chip on" data-theme="sage"><i style="background:#B8BEB0"></i>原版</button>
+      <button class="theme-chip" data-theme="dark"><i style="background:#171C13"></i>深色</button>
+      <button class="theme-chip" data-theme="light"><i style="background:#EDF0E9"></i>浅色</button>
+      <button class="theme-chip" data-theme="purple"><i style="background:#985FC7"></i>紫</button>
+      <button class="theme-chip" data-theme="gray"><i style="background:#CACAC8"></i>浅灰</button>
+    </div>
 
     <div class="ctl">
       <div class="ctl-row"><div class="sw" id="swHot"><b></b></div>热区调试（&lt;38px 标红）</div>
@@ -1057,8 +1149,8 @@ function battSeg(pct){
 }
 function battIcon(pct, onLime){
   const lv=S.vbus51&&pct<100?Math.floor(performance.now()/1000)%6:battSeg(pct);
-  const col = lv<=1 ? 'var(--er)' : lv===2 ? (onLime ? 'var(--ink-bg)' : 'var(--wa)') : 'var(--ink-bg)';
-  const emptyCol = onLime ? '#96B81A' : '#969E8E';
+  const col = lv<=1 ? 'var(--er)' : lv===2 ? (onLime ? 'var(--on-lime)' : 'var(--wa)') : (onLime ? 'var(--on-lime)' : 'var(--t1)');
+  const emptyCol = onLime ? 'var(--on-lime-muted)' : 'var(--bd1)';
   const bars = Array.from({length:5},(_,i)=>
     `<rect x="${2+3*i}" y="3" width="2" height="5" fill="${i<lv?col:emptyCol}"/>`).join('');
   return `<svg class="bat51" width="21" height="11" viewBox="0 0 21 11" shape-rendering="crispEdges"
@@ -1189,10 +1281,10 @@ function vLock(){
   return `<div class="lock" id="lkroot">
     <div style="width:100%;height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px">
       ${headLeft}
-      <span style="background:var(--lime);color:var(--ink-bg);padding:2px 9px;border-radius:999px;line-height:16px;flex:none">${items.length} ${T('unread')}</span>
+      <span style="background:var(--lime);color:var(--on-lime);padding:2px 9px;border-radius:999px;line-height:16px;flex:none">${items.length} ${T('unread')}</span>
     </div>
     <div class="lkprev${items.length>3?' more':''}">${items.map(m=>`<div class="lkrow">
-        <div class="lkav" style="${m.ch?'background:var(--lime);color:var(--ink-bg)':'background:var(--ink-bg);color:var(--inv-t1);border:1px solid #384031'}">${m.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:11;--pixel-font:MeshPixel10;font-size:11px"></i>':esc(m.av)}</div>
+        <div class="lkav" style="${m.ch?'background:var(--lime);color:var(--on-lime)':'background:var(--ink-bg);color:var(--inv-t1);border:1px solid #384031'}">${m.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:11;--pixel-font:MeshPixel10;font-size:11px"></i>':esc(m.av)}</div>
         <div class="lktx"><span class="lkn">${esc(m.n)}</span><span class="lkm">${esc(m.t)}</span></div>
         <span class="lkts">${esc(fmtTime(m.ts)||'')}</span></div>`).join('')}</div>
     ${swipeBar}
@@ -1214,7 +1306,7 @@ function vRegion(){
       ${on? '<i class="fas fa-circle-check" style="--icon-size:16;--pixel-font:MeshPixel16;font-size:16px;color:var(--lime);margin-left:auto"></i>'
           : '<span style="width:16px;height:16px;border-radius:999px;background:var(--s2);margin-left:auto;flex:none"></span>'}</div>`;
   };
-  return TB('Set up radio',{right:'<span style="background:var(--lime);color:var(--ink-bg);padding:2px 8px;border-radius:999px;line-height:16px">1 / 3</span>'}) + `
+  return TB('Set up radio',{right:'<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">1 / 3</span>'}) + `
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:2px 8px 8px;gap:6px">
       <span class="micro" style="padding:0 2px">Where will this device operate?</span>
       <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:none">
@@ -1226,7 +1318,7 @@ function vRegion(){
 
 function vDevice(){
   if(!S.devName?.trim())S.devName='MC-'+S.mac.slice(-4);
-  return TB('Device',{back:'region',right:'<span style="background:var(--lime);color:var(--ink-bg);padding:2px 8px;border-radius:999px;line-height:16px">2 / 3</span>'}) + `
+  return TB('Device',{back:'region',right:'<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">2 / 3</span>'}) + `
     <div class="scroller" style="flex:1;min-height:0;--rh:46px"><div class="sinner" data-scroll>
       <div class="bgroup">
         ${row({ic:'fa-signature',n:'Device name',right:esc(S.devName),chev:1,act:'go:name'})}
@@ -1304,7 +1396,7 @@ function vLang(){
 }
 
 function vDone(){
-  return TB('Ready',{back:'device',right:'<span style="background:var(--lime);color:var(--ink-bg);padding:2px 8px;border-radius:999px;line-height:16px">3 / 3</span>'}) + `
+  return TB('Ready',{back:'device',right:'<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">3 / 3</span>'}) + `
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:2px 8px 8px">
       <div style="flex:1;border-radius:var(--r-lg);background:var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px">
         <div style="width:52px;height:52px;border-radius:999px;background:var(--ink-bg);display:flex;align-items:center;justify-content:center">
@@ -1345,7 +1437,7 @@ function vHome(){
     <span style="--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;line-height:16px;color:var(--inv-t1);flex:1">${S.toast}</span>
     <div class="u" data-act="undo">Undo · ${S.undoLeft}</div></div>`:'';
   const fix = !!(S.gps && S.fix!==0);
-  const hero = `<div style="height:74px;flex:none;border-radius:var(--r-lg);background:var(--lime);color:var(--t1);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between">
+  const hero = `<div style="height:74px;flex:none;border-radius:var(--r-lg);background:var(--lime);color:var(--on-lime);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between">
     <div style="display:flex;align-items:center;justify-content:space-between;height:18px">
       <div style="display:flex;align-items:center;gap:6px">
         <span style="width:18px;height:18px;border-radius:9px;background:var(--ink-bg);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;flex:none">
@@ -1359,8 +1451,8 @@ function vHome(){
       </div>
     </div>
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px">
-      <span style="--pixel-font:${fix?'MeshPixel36':'MeshPixel24'};font-size:${fix?'36px':'24px'};line-height:${fix?'34px':'24px'};color:var(--t1)">${fix?clockHTML(fmtTime('14:20')):'no GPS fix'}</span>
-      <span style="color:#2D360C;line-height:16px;white-space:nowrap">${fix?'Mon 1 Dec':(S.gps?'No time':'GPS off')}</span>
+      <span style="--pixel-font:${fix?'MeshPixel36':'MeshPixel24'};font-size:${fix?'36px':'24px'};line-height:${fix?'34px':'24px'};color:var(--on-lime)">${fix?clockHTML(fmtTime('14:20')):'no GPS fix'}</span>
+      <span style="color:var(--on-lime-sub);line-height:16px;white-space:nowrap">${fix?'Mon 1 Dec':(S.gps?'No time':'GPS off')}</span>
     </div>
   </div>`;
   const gpsBar = `<div style="height:34px;flex:none;border-radius:var(--r-lg);background:var(--ink-bg);color:var(--inv-t1);padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:6px">
@@ -1503,7 +1595,7 @@ function vChatList(){
         ${d.b?`<span class="badge">${d.b}</span>`:''}</div></div>`).join('');
 
   const chRows = byFav(S.channels).map(({x:c})=>`<div class="row" data-act="open:${c.id}">
-      <div class="av" style="background:var(--lime);color:var(--ink-bg)">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
+      <div class="av" style="background:var(--lime);color:var(--on-lime)">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
       <div style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:4px"><span class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.n)}</span>${c.fav?'<i class="fas fa-star" style="--icon-size:10;--pixel-font:MeshPixel10;font-size:10px;color:var(--t2)"></i>':''}</div>
         <span class="mt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${S.msgs[c.id]?.at(-1)?.sos?'<i class="fas fa-triangle-exclamation" style="color:var(--er)"></i> <span style="color:var(--er-tx)">'+esc(c.m)+'</span>':esc(c.m)}</span></div>
@@ -1722,7 +1814,7 @@ const QLOC=[
 function vQuick(){
   const loc=QLOC[0];
   const picked = S.qPick||[];
-  const locRow = `<div class="row" data-act="qloc:0" style="background:var(--lime);color:var(--t1)">
+  const locRow = `<div class="row" data-act="qloc:0" style="background:var(--lime);color:var(--on-lime)">
       <i class="fas fa-location-dot" style="--icon-size:15;--pixel-font:MeshPixel16;font-size:16px;color:var(--ink-bg)"></i>
       <div style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
         <span style="line-height:16px;color:var(--t1)">Send location</span>
@@ -1752,7 +1844,7 @@ function vQuick(){
 function chHero(){
   const c=conv(S.ch);
   return `<div style="flex:none;margin:2px 8px 6px;border-radius:var(--r-lg);background:var(--s1);padding:6px 8px;display:flex;align-items:center;gap:8px">
-    <div style="width:28px;height:28px;border-radius:999px;background:var(--lime);color:var(--ink-bg);display:flex;align-items:center;justify-content:center;flex:none">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
+    <div style="width:28px;height:28px;border-radius:999px;background:var(--lime);color:var(--on-lime);display:flex;align-items:center;justify-content:center;flex:none">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
     <span style="color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.n)}</span>
     <span data-act="starc:ch:${c.id}" title="Favourite" style="width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer">
       <i class="fas fa-star" style="--icon-size:14;--pixel-font:MeshPixel14;font-size:14px;color:${c.fav?'#F5A623':'var(--bd1)'}"></i></span>
@@ -2059,7 +2151,7 @@ function satRows51(){
     <span style="width:46px;color:var(--t1)">${p}</span>
     <div class="bars">${[0,1,2,3].map(i=>`<b style="height:${4+i*3}px;background:${i<b?'var(--ink-bg)':'var(--s3)'}"></b>`).join('')}</div>
     <span style="color:var(--t2);flex:1">${ang}</span>
-    <span style="${fix?'background:var(--lime);color:var(--ink-bg);padding:0 6px;border-radius:999px;line-height:16px':'color:var(--t3)'}">${st}</span></div>`).join('');
+    <span style="${fix?'background:var(--lime);color:var(--on-lime);padding:0 6px;border-radius:999px;line-height:16px':'color:var(--t3)'}">${st}</span></div>`).join('');
   return scroller((S.sky51?'<div class="sechead">STALE</div>':'')+`<div class="bgroup">${rows}</div>`, 4);
 }
 
@@ -2092,7 +2184,7 @@ function wptCard(bottom){
   const i=S.wptCard; if(i==null||!S.wpts[i]) return '';
   const {w,dist,brg,dir}=wptCardInfo(i);
   const btn=(act,label,ic)=>`<div class="primary-action" data-act="${act}" style="flex:1;height:24px;border-radius:7px;
-      background:var(--lime);color:#0A0C07;
+      background:var(--lime);color:var(--on-lime);
       --icon-size:12;--pixel-font:MeshPixel14;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px">
       <i class="fas ${ic}" style="--icon-size:9;--pixel-font:MeshPixel10;font-size:10px"></i>${label}</div>`;
   return `<div style="position:absolute;left:8px;right:8px;bottom:${bottom}px;z-index:8;border-radius:var(--r-lg);background:var(--s1);color:var(--t1);
@@ -2134,7 +2226,7 @@ function vWptList(){
 function vWptNew(){
   const fix=hasFix();
   const saveStyle = fix
-    ? 'display:flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:var(--lime);color:var(--ink-bg);cursor:pointer'
+    ? 'display:flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:var(--lime);color:var(--on-lime);cursor:pointer'
     : 'display:flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;background:var(--s3);color:var(--t3)';
   return TB('New waypoint',{back:'wptList',right:`<span class="tb-save" ${fix?'data-act="saveWpt"':''} style="${saveStyle}">Save</span>`}) +
     scroller(`<div class="bgroup">`
@@ -2237,7 +2329,7 @@ function vWptShare(){
       <div style="width:20px;height:20px;border-radius:999px;
         background:${on?'var(--lime)':'var(--s2)'};display:flex;align-items:center;justify-content:center;flex:none">
         ${on?'<i class="fas fa-check" style="--icon-size:10;--pixel-font:MeshPixel10;font-size:10px;color:var(--ink-bg)"></i>':''}</div>
-      <div class="av" style="background:var(--lime);color:var(--ink-bg)">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
+      <div class="av" style="background:var(--lime);color:var(--on-lime)">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
       <div style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
         <span class="nm" style="color:${on?'var(--inv-t1)':'var(--t1)'}">${esc(c.n)}</span><span class="mt" style="color:${on?'var(--inv-t2)':'var(--t2)'}">Members unknown</span></div></div>`;
   }).join('');
@@ -2250,7 +2342,7 @@ const WPT_EXP=[[1,'24 hours'],[3,'3 days'],[7,'1 week'],[14,'2 weeks'],[30,'1 mo
 function vWptExp(){
   const cur=S.expCtx==='edit'?((S.wpts[S.wpt]||{}).exp||7):(S.wExp||7);
   const back=S.expBack||'wptNew';
-  return TB('Expires',{back,right:`<span style="background:var(--lime);color:var(--ink-bg);padding:2px 8px;border-radius:999px;line-height:16px">${cur} d</span>`}) + scroller(
+  return TB('Expires',{back,right:`<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">${cur} d</span>`}) + scroller(
     WPT_EXP.map(([d,n])=>{
       const on=cur===d;
       return `<div class="row" data-act="wexp:${d}" style="height:38px;min-height:38px;background:${on?'var(--ink-bg)':'var(--s1)'};color:${on?'var(--inv-t1)':'var(--t1)'}">
@@ -2309,7 +2401,7 @@ function vBtPair(){
           color:${linked?'var(--inv-t2)':'var(--lime)'}">${S.btPin?esc(String(S.btPin).padStart(6,'0')):'—'}</span>
       </div>`;
   const phoneCard = linked
-    ? `<div style="border-radius:var(--r-lg);background:var(--lime);color:var(--ink-bg);padding:8px 10px;display:flex;align-items:center;gap:6px">
+    ? `<div style="border-radius:var(--r-lg);background:var(--lime);color:var(--on-lime);padding:8px 10px;display:flex;align-items:center;gap:6px">
           <i class="fas fa-mobile-screen" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px;color:var(--ink-bg)"></i>
           <span style="flex:1;color:var(--ink-bg)">MeshCore app</span>
           <span style="background:var(--ink-bg);color:var(--lime);padding:1px 7px;border-radius:999px;line-height:14px">linked</span></div>`
@@ -2408,10 +2500,10 @@ function vPerson(){
   const nMsg=dm?(S.msgs[dm.id]||[]).length:0;
   const msgRow=`<section class="person-group" style="background:var(--lime);border:none">
       <button type="button" class="row person-action" data-act="msgPerson">
-        <i aria-hidden="true" class="fas fa-comment-dots li" style="color:var(--ink-bg)"></i>
-        <span class="nm" style="color:var(--ink-bg)">Message</span>
-        <span class="r1" style="color:#2D360C">${nMsg?(nMsg+(nMsg>1?' messages':' message')):'Direct chat'}</span>
-        <i aria-hidden="true" class="fas fa-chevron-right" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px;color:var(--ink-bg)"></i></button></section>`;
+        <i aria-hidden="true" class="fas fa-comment-dots li" style="color:var(--on-lime)"></i>
+        <span class="nm" style="color:var(--on-lime)">Message</span>
+        <span class="r1" style="color:var(--on-lime-sub)">${nMsg?(nMsg+(nMsg>1?' messages':' message')):'Direct chat'}</span>
+        <i aria-hidden="true" class="fas fa-chevron-right" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px;color:var(--on-lime)"></i></button></section>`;
   const invRow=`<section class="person-group">
       <button type="button" class="row person-action" data-act="choose51">
         <i aria-hidden="true" class="fas fa-share-nodes li"></i>
@@ -2466,7 +2558,7 @@ function vAudio(){
     <div style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
       <span class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.n}</span><span class="mt">${r.m}</span></div>
     <span style="--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--t3)">${r.play?'playing':''}</span></div>`).join('');
-  const recBtn = `<div data-act="go:rec" style="width:28px;height:28px;border-radius:14px;background:var(--lime);color:#0A0C07;
+  const recBtn = `<div data-act="go:rec" style="width:28px;height:28px;border-radius:14px;background:var(--lime);color:var(--on-lime);
       display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45)">
       <i class="fas fa-microphone" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:14px"></i></div>`;
   const sdWarn = S.sd==='ok' ? ''
@@ -2595,7 +2687,7 @@ function vTime(){
         <div style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
           <span class="nm">Time zone</span>
           <span class="mt">${esc(city)}</span></div>
-        <span style="background:var(--lime);color:var(--ink-bg);padding:1px 7px;border-radius:999px;line-height:16px">${S.tz}</span>
+        <span style="background:var(--lime);color:var(--on-lime);padding:1px 7px;border-radius:999px;line-height:16px">${S.tz}</span>
         <i class="fas fa-chevron-right chev"></i></div>
       <div style="display:flex;align-items:flex-start;gap:5px;padding:0 2px">
         <i class="fas fa-circle-info" style="--icon-size:10;--pixel-font:MeshPixel10;font-size:10px;color:var(--t2);margin-top:2px"></i>
@@ -2692,7 +2784,7 @@ function vLora(){
 
 /* 带宽：固定档位，点一行即选 */
 function vBwPick(){
-  return TB('Bandwidth',{back:'lora', right:`<span style="background:var(--lime);color:var(--ink-bg);padding:2px 8px;border-radius:999px;line-height:16px">${S.lora.bw}</span>`}) + scroller(
+  return TB('Bandwidth',{back:'lora', right:`<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">${S.lora.bw}</span>`}) + scroller(
     `<div style="flex:none;padding:2px 10px 6px"><span class="xs">Fixed steps · no free entry</span></div>`
     + BW_LIST.map(b=>{
       const on=S.lora.bw===b, dis=b==='500 kHz';
@@ -2972,7 +3064,7 @@ function vInviteCh(){
     + scroller(S.channels.map(c=>{
       const on=S.invite51===c.id;
       return `<div class="row" data-act="pickInv51:${c.id}" style="background:${on?'var(--ink-bg)':'var(--s1)'};color:${on?'var(--inv-t1)':'var(--t1)'}">
-        <div class="av" style="background:var(--lime);color:var(--ink-bg)">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
+        <div class="av" style="background:var(--lime);color:var(--on-lime)">${c.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:12;--pixel-font:MeshPixel14;font-size:12px"></i>':esc(c.av)}</div>
         <div style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
           <span class="nm" style="color:${on?'var(--inv-t1)':'var(--t1)'}">${esc(c.n)}</span>
           <span class="mt" style="color:${on?'var(--inv-t2)':'var(--t2)'}">${c.priv?'Private':'Public'} · Members unknown</span></div>
@@ -3444,7 +3536,7 @@ function vBoot(){
         <img alt="MeshCore" src="assets/images/meshcore-logo.png"
           style="position:absolute;left:0;top:0;width:152px;height:19px;display:block"></div>
       <div style="display:flex;align-items:center;gap:6px">
-        <span style="background:var(--lime);color:var(--ink-bg);padding:1px 7px;border-radius:999px;line-height:16px">L2 PRO</span>
+        <span style="background:var(--lime);color:var(--on-lime);padding:1px 7px;border-radius:999px;line-height:16px">L2 PRO</span>
         <span style="color:var(--inv-t2);line-height:16px">v6.0</span>
       </div>
       <div style="width:128px;height:8px;border-radius:999px;background:var(--ink-s2);padding:2px;margin-top:4px;overflow:hidden">
@@ -5065,6 +5157,22 @@ document.querySelectorAll('[data-power]').forEach(b=>b.addEventListener('click',
   else powerOn();
 }));
 bindSw('swSD','sd'); bindSw('swUnread','unread'); bindSw('swNodes','nodes'); bindSw('swFix','fix'); bindSw('swBTApp','btapp');
+/* 主题切换：支持 ?theme=dark|light|purple|gray 深链与面板切换 */
+function setTheme6(t){
+  const valid=['sage','dark','light','purple','gray'].includes(t)?t:'sage';
+  if(valid==='sage') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', valid);
+  document.querySelectorAll('#themePick .theme-chip').forEach(b=>b.classList.toggle('on', b.dataset.theme===valid));
+}
+const _tp=document.getElementById('themePick');
+if(_tp) _tp.addEventListener('click', e=>{
+  const b=e.target.closest('[data-theme]'); if(!b) return;
+  setTheme6(b.dataset.theme);
+  log('配色方案 → '+b.textContent.trim(),'ok');
+});
+const _qTheme=new URLSearchParams(location.search).get('theme');
+if(_qTheme) setTheme6(_qTheme);
+
 /* 深链：#home / #map / #advert … 方便截图与分享单屏 */
 const _hash=(location.hash||'').replace('#','');
 if(VIEWS[_hash]) S.screen=_hash;

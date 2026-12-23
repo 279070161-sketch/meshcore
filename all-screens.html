@@ -117,6 +117,46 @@ html, body {
   background: var(--g-lime);
   color: #0A0C07;
 }
+.g-theme-seg {
+  display: inline-flex;
+  align-items: center;
+  background: #0D1009;
+  border: 1px solid #2E3721;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.g-theme-seg button {
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--g-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.g-theme-seg button i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-block;
+  flex: none;
+}
+.g-theme-seg button:hover {
+  color: #EDF2E2;
+}
+.g-theme-seg button.active {
+  background: #232B19;
+  color: #F4F6EC;
+  box-shadow: inset 0 0 0 1px rgba(195, 240, 75, 0.55);
+}
 .g-btn {
   height: 32px;
   padding: 0 12px;
@@ -617,6 +657,13 @@ html, body {
         <button data-ver="v5.2">v5.2 暗色规范</button>
         <button data-ver="v5.1">v5.1 原版</button>
       </div>
+      <div class="g-theme-seg" id="themeSeg" title="切换 v6.0 配色方案（共 5 套）">
+        <button data-theme="sage" class="active"><i style="background:#B8BEB0"></i>原版</button>
+        <button data-theme="dark"><i style="background:#171C13"></i>深色</button>
+        <button data-theme="light"><i style="background:#EDF0E9"></i>浅色</button>
+        <button data-theme="purple"><i style="background:#985FC7"></i>紫 2083</button>
+        <button data-theme="gray"><i style="background:#CACAC8"></i>浅灰 2U</button>
+      </div>
       <button class="g-btn g-btn-accent" id="changelogBtn" title="查看 v6.0 与 v5.2 详细改进说明">v6.0 改进说明</button>
       <input class="g-search" id="searchInput" type="search" placeholder="搜索界面名 / key（如 map, lora, 聊天）...">
       <div class="g-seg" id="zoomSeg" title="切换预览缩放比例">
@@ -682,23 +729,24 @@ html, body {
         </div>
 
         <div class="cl-sec">
-          <h3 class="cl-sec-title">1. 核心色彩系统（Hex / RGB565 实色 Token）</h3>
+          <h3 class="cl-sec-title">1. 核心色彩系统与 5 套主题配色（Hex / RGB565）</h3>
           <div class="cl-swatches">
-            <span class="cl-sw"><i style="background:#B8BEB0"></i>暖灰绿画布 <code>#B8BEB0 · 0xBDF6</code></span>
-            <span class="cl-sw"><i style="background:#F7F8F4"></i>纸白主卡 <code>#F7F8F4 · 0xF7DE</code></span>
-            <span class="cl-sw"><i style="background:#E7EAE0"></i>次级石色 <code>#E7EAE0 · 0xE75C</code></span>
-            <span class="cl-sw"><i style="background:#0F110D"></i>曜石黑仪表 <code>#0F110D · 0x0881</code></span>
+            <span class="cl-sw"><i style="background:#B8BEB0"></i>原版 · 暖灰绿 <code>#B8BEB0 · 0xBDF6</code></span>
+            <span class="cl-sw"><i style="background:#0B0E09"></i>深色 · 暗夜黑绿 <code>#0B0E09 / #171C13</code></span>
+            <span class="cl-sw"><i style="background:#EDF0E9"></i>浅色 · 晴雪白绿 <code>#EDF0E9 / #FFFFFF</code></span>
+            <span class="cl-sw"><i style="background:#985FC7"></i>紫色 · Pantone 2083 <code>#985FC7 · 0x9AFB</code></span>
+            <span class="cl-sw"><i style="background:#CACAC8"></i>浅灰 · Cool Gray 2U <code>#CACAC8 · 0xCE59</code></span>
             <span class="cl-sw"><i style="background:#C5EB2B"></i>酸柠檬绿焦点 <code>#C5EB2B · 0xC745</code></span>
             <span class="cl-sw"><i style="background:#4D6B06"></i>暖橄榄绿状态 <code>#4D6B06 · 0x4B40</code></span>
-            <span class="cl-sw"><i style="background:#FF4D38"></i>信号红警示 <code>#FF4D38 · 0xFA67</code></span>
             <span class="cl-sw"><i style="background:#F5A623"></i>明黄收藏星 <code>#F5A623</code></span>
           </div>
           <div class="cl-grid">
             <div class="cl-card">
-              <h4>全局色彩收敛与去杂色</h4>
+              <h4>5 套配色方案实时切换</h4>
               <ul>
-                <li><b>彻底移除冷墨绿</b>：全站清理了与品牌调性割裂的冷墨绿 <span class="cl-code">#1F8A4C</span> / <span class="cl-code">#5BD98A</span>，将 <span class="cl-code">--ok</span> 与 <span class="cl-code">--ac</span> 统一为与酸柠檬绿同色相的暖橄榄绿 <span class="cl-code">#4D6B06</span>。</li>
-                <li><b>双模式锚点</b>：常规功能页采用浅色 Bento 抑反光；开机自检、锁屏、CLI 终端保留曜石黑 <span class="cl-code">#0F110D</span> 仪表底色，形成清晰的视觉节奏。</li>
+                <li><b>原版（暖灰绿）</b>：保留原始 v6.0 配色 <span class="cl-code">#B8BEB0</span> 画布 + 纸白卡片 + 酸绿焦点。</li>
+                <li><b>深色</b>：<span class="cl-code">#0B0E09</span> 深邃底色 + <span class="cl-code">#171C13</span> 抬升 Bento 卡片 + 酸绿高亮；<b>浅色</b>：<span class="cl-code">#EDF0E9</span> 晴雪浅底 + 纯白卡片，解决原版背景偏灰问题。</li>
+                <li><b>紫 2083</b>：以 <b>Pantone 2083 C（#985FC7）</b>为主色搭配柔紫雾底与纯白反色文字；<b>浅灰 2U</b>：以 <b>PANTONE Cool Gray 2U（#CACAC8）</b>为画布搭配中性石墨黑与酸绿焦点。</li>
               </ul>
             </div>
             <div class="cl-card">
@@ -994,6 +1042,7 @@ const VERSIONS = {
   'v5.1': 'index_v5.1_2026-12-18(1).html'
 };
 let currentVer = 'v6.0';
+let currentTheme = 'sage';
 let SOURCE_URL = VERSIONS[currentVer];
 
 const GROUPS = [
@@ -1161,10 +1210,15 @@ const modalTitle = document.getElementById('modalTitle');
 const modalKey = document.getElementById('modalKey');
 const modalExt = document.getElementById('modalExt');
 
+function buildProtoUrl(key, isDemo) {
+  const qs = (currentVer === 'v6.0' && currentTheme !== 'sage') ? `?theme=${encodeURIComponent(currentTheme)}` : '';
+  return isDemo ? `${SOURCE_URL}${qs}` : `${SOURCE_URL}${qs}#${encodeURIComponent(key)}`;
+}
+
 function openModal(key, label, isDemo) {
   modalTitle.textContent = label;
   modalKey.textContent = '#' + key;
-  const url = isDemo ? SOURCE_URL : `${SOURCE_URL}#${encodeURIComponent(key)}`;
+  const url = buildProtoUrl(key, isDemo);
   modalExt.href = url;
   modalFrame.src = url;
   modalEl.classList.add('open');
@@ -1206,12 +1260,45 @@ function closeChangelog() {
   clModal.classList.remove('open');
 }
 
+const themeSeg = document.getElementById('themeSeg');
+function applyGalleryTheme() {
+  const active = currentVer === 'v6.0';
+  if (themeSeg) themeSeg.style.display = active ? 'inline-flex' : 'none';
+  document.querySelectorAll('.g-viewport .screen').forEach(scr => {
+    if (active && currentTheme !== 'sage') scr.setAttribute('data-theme', currentTheme);
+    else scr.removeAttribute('data-theme');
+  });
+  const protoLink = document.getElementById('protoLink');
+  if (protoLink) {
+    protoLink.href = (active && currentTheme !== 'sage')
+      ? `${SOURCE_URL}?theme=${encodeURIComponent(currentTheme)}`
+      : SOURCE_URL;
+  }
+  document.querySelectorAll('.g-card').forEach(card => {
+    const a = card.querySelector('.g-card-open');
+    if (a && card.dataset.key) {
+      a.href = buildProtoUrl(card.dataset.key, card.dataset.demo === '1');
+    }
+  });
+}
+
+if (themeSeg) {
+  themeSeg.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-theme]');
+    if (!btn || btn.dataset.theme === currentTheme) return;
+    currentTheme = btn.dataset.theme;
+    themeSeg.querySelectorAll('button[data-theme]').forEach(b => b.classList.toggle('active', b === btn));
+    applyGalleryTheme();
+  });
+}
+
 function syncVersionHeader() {
   const titleEl = document.getElementById('galleryTitle');
   if (titleEl) titleEl.textContent = `MeshCore ${currentVer} · 全部界面平铺总览`;
   if (clBtn) {
     clBtn.textContent = currentVer === 'v5.1' ? '版本改进说明' : `${currentVer} 改进说明`;
   }
+  applyGalleryTheme();
 }
 
 clBtn.addEventListener('click', () => openChangelog());
@@ -1323,9 +1410,12 @@ function captureScreen(win, key) {
 function createCard(key, label, groupTitle, snap, isDemo) {
   const card = document.createElement('div');
   card.className = 'g-card';
+  card.dataset.key = key;
+  card.dataset.demo = isDemo ? '1' : '0';
   card.dataset.search = `${key} ${label} ${groupTitle}`.toLowerCase();
 
-  const href = isDemo ? SOURCE_URL : `${SOURCE_URL}#${encodeURIComponent(key)}`;
+  const href = buildProtoUrl(key, isDemo);
+  const themeAttr = (currentVer === 'v6.0' && currentTheme !== 'sage') ? ` data-theme="${currentTheme}"` : '';
   card.innerHTML = `
     <div class="g-card-head">
       <div class="g-card-title">
@@ -1335,7 +1425,7 @@ function createCard(key, label, groupTitle, snap, isDemo) {
       <a class="g-card-open" href="${href}" target="_blank" title="在原交互原型中打开">交互 ↗</a>
     </div>
     <div class="g-viewport" title="点击弹出交互窗口">
-      <div class="${snap.className}">${snap.html}</div>
+      <div class="${snap.className}"${themeAttr}>${snap.html}</div>
     </div>
   `;
   card.querySelector('.g-viewport').addEventListener('click', () => openModal(key, label, isDemo));
