@@ -3049,7 +3049,7 @@ function vStorage51(){
        <i class="fas fa-sd-card" style="--icon-size:14;--pixel-font:MeshPixel14;font-size:14px;color:var(--t1)"></i>
        <span style="flex:1;color:var(--t1)">${n}</span>
        <span style="color:var(--t2)">${m}</span></div>
-     <div style="height:5px;background:var(--s2);border-radius:999px;overflow:hidden"><div style="height:100%;background:var(--ink-bg);border-radius:999px;width:${pct}%"></div></div>
+     <div style="height:5px;background:var(--s2);border-radius:999px;overflow:hidden"><div style="height:100%;background:var(--t1);border-radius:999px;width:${pct}%"></div></div>
    </div>`).join('');
  const meta=`<div class="bgroup">`+row({ic:'fa-comment',n:'Chat history',m:canWrite51()?'Saved to SD card':'Memory only · lost on restart'})+(pending51?row({ic:'fa-triangle-exclamation',n:'SD cleanup pending',m:'Insert the original writable card'}):'')+`</div>`;
  const counts=`<div class="bgroup">`+['Contacts','Discoveries','Channels','Chat history','Waypoints'].map((n,i)=>row({n,right:!canWrite51()?'—':String(sdCounts51()[i])})).join('')+`</div>`;
