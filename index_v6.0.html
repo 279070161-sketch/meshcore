@@ -254,6 +254,8 @@ License: GPL-2+
   --seg-on-bg:var(--ink-bg); /* Active segmented tab background */
   --seg-on-fg:var(--lime);   /* Active segmented tab foreground */
   --icon-well:var(--ink-bg); /* Circular icon well / avatar on cards */
+  --pill-bg:var(--lime);     /* Header/lock status capsule background */
+  --pill-fg:var(--on-lime);  /* Header/lock status capsule foreground */
   --ac:#4D6B06;          /* Warm Olive-Lime Ink (same hue as #C5EB2B) */
   --lime-bg:#EBF5BE;     /* Soft Lime Tint */
   --lime-bd:#9BBF18;
@@ -339,7 +341,7 @@ License: GPL-2+
   --t1:#FFFFFF;--t2:#B3AFC2;--t3:#858096;
   --inv-t1:#FFFFFF;--inv-t2:#A9A4B8;
   --lime:#8E60FF;--on-lime:#FFFFFF;--on-lime-sub:#E6DAFF;--on-lime-muted:#6D42D9;
-  --seg-on-bg:#8E60FF;--seg-on-fg:#FFFFFF;--icon-well:#2E2D3A;
+  --seg-on-bg:#8E60FF;--seg-on-fg:#FFFFFF;--icon-well:#2E2D3A;--pill-bg:#26262C;--pill-fg:#FFFFFF;
   --ac:#E8E5F2;--lime-bg:#22202B;--lime-bd:#443D59;
   --ok:#E8E5F2;--ok-inv:#FFFFFF;
   --wa:#FFC24D;--wa-inv:#FFC24D;--wa-bg:#2D220D;--wa-bd:#6B4F19;
@@ -1323,7 +1325,7 @@ function vLock(){
   return `<div class="lock" id="lkroot">
     <div style="width:100%;height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px">
       ${headLeft}
-      <span style="background:var(--lime);color:var(--on-lime);padding:2px 9px;border-radius:999px;line-height:16px;flex:none">${items.length} ${T('unread')}</span>
+      <span style="background:var(--pill-bg);color:var(--pill-fg);padding:2px 9px;border-radius:999px;line-height:16px;flex:none">${items.length} ${T('unread')}</span>
     </div>
     <div class="lkprev${items.length>3?' more':''}">${items.map(m=>`<div class="lkrow">
         <div class="lkav" style="${m.ch?'background:var(--lime);color:var(--on-lime)':'background:var(--ink-bg);color:var(--inv-t1);border:1px solid #384031'}">${m.av==='#'?'<i class="fas fa-hashtag" style="--icon-size:11;--pixel-font:MeshPixel10;font-size:11px"></i>':esc(m.av)}</div>
@@ -1348,7 +1350,7 @@ function vRegion(){
       ${on? '<i class="fas fa-circle-check" style="--icon-size:16;--pixel-font:MeshPixel16;font-size:16px;color:var(--lime);margin-left:auto"></i>'
           : '<span style="width:16px;height:16px;border-radius:999px;background:var(--s2);margin-left:auto;flex:none"></span>'}</div>`;
   };
-  return TB('Set up radio',{right:'<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">1 / 3</span>'}) + `
+  return TB('Set up radio',{right:'<span style="background:var(--pill-bg);color:var(--pill-fg);padding:2px 8px;border-radius:999px;line-height:16px">1 / 3</span>'}) + `
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:2px 8px 8px;gap:6px">
       <span class="micro" style="padding:0 2px">Where will this device operate?</span>
       <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:none">
@@ -1360,7 +1362,7 @@ function vRegion(){
 
 function vDevice(){
   if(!S.devName?.trim())S.devName='MC-'+S.mac.slice(-4);
-  return TB('Device',{back:'region',right:'<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">2 / 3</span>'}) + `
+  return TB('Device',{back:'region',right:'<span style="background:var(--pill-bg);color:var(--pill-fg);padding:2px 8px;border-radius:999px;line-height:16px">2 / 3</span>'}) + `
     <div class="scroller" style="flex:1;min-height:0;--rh:46px"><div class="sinner" data-scroll>
       <div class="bgroup">
         ${row({ic:'fa-signature',n:'Device name',right:esc(S.devName),chev:1,act:'go:name'})}
@@ -1438,7 +1440,7 @@ function vLang(){
 }
 
 function vDone(){
-  return TB('Ready',{back:'device',right:'<span style="background:var(--lime);color:var(--on-lime);padding:2px 8px;border-radius:999px;line-height:16px">3 / 3</span>'}) + `
+  return TB('Ready',{back:'device',right:'<span style="background:var(--pill-bg);color:var(--pill-fg);padding:2px 8px;border-radius:999px;line-height:16px">3 / 3</span>'}) + `
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:2px 8px 8px">
       <div style="flex:1;border-radius:var(--r-lg);background:var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px">
         <div style="width:52px;height:52px;border-radius:999px;background:var(--icon-well);display:flex;align-items:center;justify-content:center">
