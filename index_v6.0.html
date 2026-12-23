@@ -1984,7 +1984,7 @@ function vQr(){
   if(tab==='code'){
     body = scroller(
       `<div style="margin:0 8px 6px;border-radius:var(--r-lg);background:var(--s1);padding:8px;display:flex;gap:10px;align-items:center">
-        <div class="qr" style="width:76px;height:76px;flex:none;background:var(--s2)">${qrCells()}</div>
+        <div class="qr" style="width:76px;height:76px;flex:none;background:#FFFFFF;border:1px solid var(--ln)">${qrCells()}</div>
         <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">
           <span style="line-height:17px;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.n)}</span>
           <span style="line-height:16px;color:var(--t3)">CHANNEL ID</span>
