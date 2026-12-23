@@ -299,6 +299,7 @@ License: GPL-2+
 :root[data-theme="dark"] .screen .tile.empty, .screen[data-theme="dark"] .tile.empty{background:rgba(255,255,255,.04)}
 :root[data-theme="dark"] .screen .bub.mine, .screen[data-theme="dark"] .bub.mine{background:#242E1B}
 :root[data-theme="dark"] .screen .hstats, .screen[data-theme="dark"] .hstats{background:#0C0F0A}
+:root[data-theme="dark"] .screen .sky .cen, .screen[data-theme="dark"] .sky .cen{background:#0B0E09!important;border-color:var(--lime)!important;color:var(--lime)!important}
 
 /* Theme 2: Crisp Light Bento (Bright Sunlit Mist, fixes muddy gray bg) */
 :root[data-theme="light"], .screen[data-theme="light"]{
@@ -339,6 +340,7 @@ License: GPL-2+
 :root[data-theme="purple"] .screen .tile.empty, .screen[data-theme="purple"] .tile.empty{background:rgba(255,255,255,.04)}
 :root[data-theme="purple"] .screen .bub.mine, .screen[data-theme="purple"] .bub.mine{background:#241A3D}
 :root[data-theme="purple"] .screen .hstats, .screen[data-theme="purple"] .hstats{background:#0A0A0A}
+:root[data-theme="purple"] .screen .sky .cen, .screen[data-theme="purple"] .sky .cen{background:#0A0A0A!important;border-color:#8E60FF!important;color:#FFFFFF!important}
 :root[data-theme="purple"] .screen .hrow i, .screen[data-theme="purple"] .hrow i,
 :root[data-theme="purple"] .screen .fbtn, .screen[data-theme="purple"] .fbtn,
 :root[data-theme="purple"] .screen .mzoom2>div, .screen[data-theme="purple"] .mzoom2>div,
@@ -3114,9 +3116,9 @@ function seg(m){
   const unused51=[[3,80],[3,160],[3,215],[2,235],[1,105],[3,5]];
 function skyView(h,top){
   const cx=160, cy=108, R=[54,36,18];
-  const rings=R.map((r,i)=>`<div class="orb" style="left:${cx-r}px;top:${cy-r}px;width:${r*2}px;height:${r*2}px;border-color:${i===0?'#9EA695':'#C5CBB9'};background:${i===0?'#F7F8F4':'transparent'}"></div>`).join('');
-  const cross=`<div style="position:absolute;left:${cx}px;top:${cy-54}px;width:1px;height:108px;background:#D8DDD0;z-index:1"></div>
-    <div style="position:absolute;left:${cx-54}px;top:${cy}px;width:108px;height:1px;background:#D8DDD0;z-index:1"></div>
+  const rings=R.map((r,i)=>`<div class="orb" style="left:${cx-r}px;top:${cy-r}px;width:${r*2}px;height:${r*2}px;border-color:${i===0?'var(--bd2)':'var(--bd1)'};background:${i===0?'var(--s1)':'transparent'}"></div>`).join('');
+  const cross=`<div style="position:absolute;left:${cx}px;top:${cy-54}px;width:1px;height:108px;background:var(--ln);z-index:1"></div>
+    <div style="position:absolute;left:${cx-54}px;top:${cy}px;width:108px;height:1px;background:var(--ln);z-index:1"></div>
     <span style="position:absolute;left:${cx-4}px;top:${cy-66}px;--pixel-font:MeshPixel14;font-size:12px;line-height:12px;color:var(--er);z-index:2">N</span>
     <span style="position:absolute;left:${cx+58}px;top:${cy-5}px;--pixel-font:MeshPixel10;font-size:10px;line-height:10px;color:var(--t2);z-index:2">E</span>
     <span style="position:absolute;left:${cx-3}px;top:${cy+56}px;--pixel-font:MeshPixel10;font-size:10px;line-height:10px;color:var(--t2);z-index:2">S</span>
@@ -3125,11 +3127,11 @@ function skyView(h,top){
     const r=[14,25,36,48][ri]||30, rad=a*Math.PI/180;
     const sz = used ? 8 : 6;
     const x=Math.round(cx+r*Math.sin(rad))-sz/2, y=Math.round(cy-r*Math.cos(rad))-sz/2;
-    return `<div style="position:absolute;left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;border-radius:999px;background:${used?'var(--lime)':'#9EA695'};${used?'border:1px solid var(--ink-bg);':''}z-index:3"></div>`;
+    return `<div style="position:absolute;left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;border-radius:999px;background:${used?'var(--lime)':'var(--bd2)'};${used?'border:1px solid var(--bg);':''}z-index:3"></div>`;
   }).join('');
   const legend=`<div style="position:absolute;left:8px;top:46px;background:var(--s1);padding:5px 7px;border-radius:var(--r-md);display:flex;flex-direction:column;gap:4px;z-index:3">
-    <div style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:4px;background:var(--lime);border:1px solid var(--ink-bg);display:inline-block"></span><span style="--pixel-font:MeshPixel10;font-size:10px;line-height:10px;color:var(--t1)">${S.sky51?'n/a':'12 USED'}</span></div>
-    <div style="display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:3px;background:#9EA695;display:inline-block"></span><span style="--pixel-font:MeshPixel10;font-size:10px;line-height:10px;color:var(--t2)">${S.sky51?'n/a':'6 IDLE'}</span></div>
+    <div style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:4px;background:var(--lime);border:1px solid var(--bg);display:inline-block"></span><span style="--pixel-font:MeshPixel10;font-size:10px;line-height:10px;color:var(--t1)">${S.sky51?'n/a':'12 USED'}</span></div>
+    <div style="display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:3px;background:var(--bd2);display:inline-block"></span><span style="--pixel-font:MeshPixel10;font-size:10px;line-height:10px;color:var(--t2)">${S.sky51?'n/a':'6 IDLE'}</span></div>
   </div>`;
   const coord=`<div style="position:absolute;right:8px;top:46px;background:var(--s1);padding:3px 7px;border-radius:var(--r-md);color:var(--t1);--pixel-font:MeshPixel10;font-size:10px;line-height:12px;z-index:3">${hasFix()?'22.54N 113.93E':'No fix'}</div>`;
   return `<div class="sky" style="margin:0;border-radius:0;flex:1;height:100%;background:var(--bg);color:var(--t1)">${rings}${cross}${legend}${coord}${S.sky51==='sat-nosky'?'':satDots}${S.sky51?'<div style="position:absolute;bottom:52px;left:10px;color:var(--wa);z-index:3">'+(S.sky51==='sat-stale'?'STALE':'Unavailable')+'</div>':''}
