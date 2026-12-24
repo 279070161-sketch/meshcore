@@ -505,6 +505,22 @@ License: GPL-2+
   --er:#FF4D38;--er-bg:#FDE7E3;--er-bd:#F5ABA0;--er-tx:#B82210;
   --in:#1B6FA8;--paper:#F8F8F7;--map:#EFEFED;
 }
+/* Theme 5: Industrial Light Gray + Signal Orange (Matched to White/Gray/Orange Hardware Shell) */
+:root[data-theme="orange"], .screen[data-theme="orange"]{
+  --bg:#D4D6D8;--bg-bar:#161719;--s1:#FFFFFF;--s2:#ECEEEF;--s3:#DCDEE1;
+  --ink-bg:#161719;--ink-s2:#242629;--ink-bd:#393C40;
+  --ln:#DCDFE2;--bd1:#BCC0C5;--bd2:#8E939A;
+  --t1:#141517;--t2:#52555A;--t3:#7A7E85;
+  --inv-t1:#FFFFFF;--inv-t2:#A6AAB0;
+  --lime:#FF5A14;--on-lime:#FFFFFF;--on-lime-sub:#FFE3D6;--on-lime-muted:#B83A06;
+  --seg-on-bg:#FF5A14;--seg-on-fg:#FFFFFF;--icon-well:#ECEEEF;--pill-bg:#161719;--pill-fg:#FFFFFF;
+  --ac:#D94608;--lime-bg:#FFF0E8;--lime-bd:#FFAD87;
+  --ok:#2D7A36;--ok-inv:#4CD964;
+  --wa:#C47A00;--wa-inv:#FFC24D;--wa-bg:#FFF4D8;--wa-bd:#E5B95C;
+  --er:#E02828;--er-bg:#FDE8E8;--er-bd:#F5A3A3;--er-tx:#B01919;
+  --in:#1B6FA8;--paper:#FFFFFF;--map:#ECEEE6;
+}
+:root[data-theme="orange"] .screen .lnk, .screen[data-theme="orange"] .lnk{background:repeating-linear-gradient(90deg,#D94608 0 4px,transparent 4px 8px)}
 .theme-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .theme-chip{height:28px;border-radius:7px;border:1px solid #2F3722;background:#171C11;color:#C9D0B9;font-size:10.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
 .theme-chip i{width:8px;height:8px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.28);flex:none}
@@ -1070,6 +1086,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
       <button class="theme-chip" data-theme="light"><i style="background:#EDF0E9"></i>浅色</button>
       <button class="theme-chip" data-theme="purple"><i style="background:#B88AFF"></i>紫</button>
       <button class="theme-chip" data-theme="gray"><i style="background:#CACAC8"></i>浅灰</button>
+      <button class="theme-chip" data-theme="orange"><i style="background:#FF5A14"></i>浅灰橙</button>
     </div>
 
     <div class="ctl">
@@ -5323,7 +5340,7 @@ document.querySelectorAll('[data-power]').forEach(b=>b.addEventListener('click',
 bindSw('swSD','sd'); bindSw('swUnread','unread'); bindSw('swNodes','nodes'); bindSw('swFix','fix'); bindSw('swBTApp','btapp');
 /* 主题切换：支持 ?theme=dark|light|purple|gray 深链与面板切换 */
 function setTheme6(t){
-  const valid=['sage','dark','ndark','light','purple','gray'].includes(t)?t:'sage';
+  const valid=['sage','dark','ndark','light','purple','gray','orange'].includes(t)?t:'sage';
   if(valid==='sage') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', valid);
   document.querySelectorAll('#themePick .theme-chip').forEach(b=>b.classList.toggle('on', b.dataset.theme===valid));
