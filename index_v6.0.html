@@ -441,15 +441,15 @@ License: GPL-2+
 :root[data-theme="light"] .screen .lnk, .screen[data-theme="light"] .lnk{background:repeating-linear-gradient(90deg,#555C68 0 4px,transparent 4px 8px)}
 :root[data-theme="light"] .screen [data-act="qloc:0"] .fa-paper-plane, .screen[data-theme="light"] [data-act="qloc:0"] .fa-paper-plane{color:#111111!important}
 
-/* Theme 3: Electric Violet Dark Bento (#C938FF + #0A0A0A + #1A1A1A · Restrained Accent) */
+/* Theme 3: Lavender Violet Dark Bento (#B88AFF + #0A0A0A + #1A1A1A · Clean Subpixel Accent) */
 :root[data-theme="purple"], .screen[data-theme="purple"]{
   --bg:#0A0A0A;--bg-bar:#141414;--s1:#1A1A1A;--s2:#262626;--s3:#333338;
   --ink-bg:#1F1F24;--ink-s2:#2A2A32;--ink-bd:#3A3A45;
   --ln:#26262C;--bd1:#35353E;--bd2:#52505E;
   --t1:#FFFFFF;--t2:#B3AFC2;--t3:#858096;
   --inv-t1:#FFFFFF;--inv-t2:#A9A4B8;
-  --lime:#C938FF;--on-lime:#FFFFFF;--on-lime-sub:#E6DAFF;--on-lime-muted:#6D42D9;
-  --seg-on-bg:#C938FF;--seg-on-fg:#FFFFFF;--icon-well:#2E2D3A;--pill-bg:#26262C;--pill-fg:#FFFFFF;
+  --lime:#B88AFF;--on-lime:#0F110D;--on-lime-sub:#2B233D;--on-lime-muted:#7E5CC2;
+  --seg-on-bg:#B88AFF;--seg-on-fg:#0F110D;--icon-well:#2E2D3A;--pill-bg:#26262C;--pill-fg:#FFFFFF;
   --ac:#E8E5F2;--lime-bg:#22202B;--lime-bd:#443D59;
   --ok:#E8E5F2;--ok-inv:#FFFFFF;
   --wa:#FFC24D;--wa-inv:#FFC24D;--wa-bg:#2D220D;--wa-bd:#6B4F19;
@@ -464,21 +464,21 @@ License: GPL-2+
 :root[data-theme="purple"] .screen .term, .screen[data-theme="purple"] .term{background:#151519!important;border:1px solid #35353E}
 :root[data-theme="purple"] .screen .field, .screen[data-theme="purple"] .field{border:1px solid #4C495C}
 :root[data-theme="purple"] .screen .tgl:not(.off), .screen[data-theme="purple"] .tgl:not(.off){background:var(--lime);box-shadow:none}
-:root[data-theme="purple"] .screen .tgl:not(.off) b, .screen[data-theme="purple"] .tgl:not(.off) b{background:#FFFFFF}
+:root[data-theme="purple"] .screen .tgl:not(.off) b, .screen[data-theme="purple"] .tgl:not(.off) b{background:#0F110D}
 :root[data-theme="purple"] .screen .tgl.off, .screen[data-theme="purple"] .tgl.off{background:#2C2C32}
 :root[data-theme="purple"] .screen .tgl.off b, .screen[data-theme="purple"] .tgl.off b{background:#858096}
 :root[data-theme="purple"] .screen .track, .screen[data-theme="purple"] .track{background:#26262C}
 :root[data-theme="purple"] .screen .track .fill, .screen[data-theme="purple"] .track .fill,
 :root[data-theme="purple"] .screen .timeout-rail b, .screen[data-theme="purple"] .timeout-rail b,
 :root[data-theme="purple"] .screen .adv-rail b, .screen[data-theme="purple"] .adv-rail b{background:var(--lime)}
-:root[data-theme="purple"] .screen .track .kn, .screen[data-theme="purple"] .track .kn{background:#FFFFFF}
-:root[data-theme="purple"] .screen .timeout-track .step-input::-webkit-slider-thumb, .screen[data-theme="purple"] .timeout-track .step-input::-webkit-slider-thumb{background:#FFFFFF}
-:root[data-theme="purple"] .screen .timeout-track .step-input::-moz-range-thumb, .screen[data-theme="purple"] .timeout-track .step-input::-moz-range-thumb{background:#FFFFFF}
+:root[data-theme="purple"] .screen .track .kn, .screen[data-theme="purple"] .track .kn{background:#0F110D}
+:root[data-theme="purple"] .screen .timeout-track .step-input::-webkit-slider-thumb, .screen[data-theme="purple"] .timeout-track .step-input::-webkit-slider-thumb{background:#0F110D}
+:root[data-theme="purple"] .screen .timeout-track .step-input::-moz-range-thumb, .screen[data-theme="purple"] .timeout-track .step-input::-moz-range-thumb{background:#0F110D}
 :root[data-theme="purple"] .screen .timeout-rail i, .screen[data-theme="purple"] .timeout-rail i{background:#605C70}
 :root[data-theme="purple"] .screen .tile.empty, .screen[data-theme="purple"] .tile.empty{background:rgba(255,255,255,.04)}
 :root[data-theme="purple"] .screen .bub.mine, .screen[data-theme="purple"] .bub.mine{background:#28282E}
 :root[data-theme="purple"] .screen .hstats, .screen[data-theme="purple"] .hstats{background:#0A0A0A}
-:root[data-theme="purple"] .screen .sky .cen, .screen[data-theme="purple"] .sky .cen{background:#0A0A0A!important;border-color:#C938FF!important;color:#FFFFFF!important}
+:root[data-theme="purple"] .screen .sky .cen, .screen[data-theme="purple"] .sky .cen{background:#0A0A0A!important;border-color:#B88AFF!important;color:#FFFFFF!important}
 :root[data-theme="purple"] .screen .hrow i, .screen[data-theme="purple"] .hrow i,
 :root[data-theme="purple"] .screen .fbtn, .screen[data-theme="purple"] .fbtn,
 :root[data-theme="purple"] .screen .mzoom2>div, .screen[data-theme="purple"] .mzoom2>div,
@@ -1068,7 +1068,7 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
       <button class="theme-chip" data-theme="dark"><i style="background:#171C13"></i>深色</button>
       <button class="theme-chip" data-theme="ndark"><i style="background:#18181B"></i>中性深色</button>
       <button class="theme-chip" data-theme="light"><i style="background:#EDF0E9"></i>浅色</button>
-      <button class="theme-chip" data-theme="purple"><i style="background:#C938FF"></i>紫</button>
+      <button class="theme-chip" data-theme="purple"><i style="background:#B88AFF"></i>紫</button>
       <button class="theme-chip" data-theme="gray"><i style="background:#CACAC8"></i>浅灰</button>
     </div>
 
