@@ -747,13 +747,13 @@
           <button data-ver="v5.1">v5.1 原版</button>
         </div>
         <div class="g-theme-seg" id="themeSeg" title="切换 v6.0 配色方案（共 7 套）">
-          <button data-theme="sage" class="active"><i style="background:#C5EB2B"></i>先锋绿</button>
-          <button data-theme="dark"><i style="background:#171C13"></i>深色</button>
-          <button data-theme="ndark"><i style="background:#18181B"></i>中性深色</button>
-          <button data-theme="light"><i style="background:#F2F3F5"></i>中性浅色</button>
-          <button data-theme="purple"><i style="background:#B88AFF"></i>深紫</button>
-          <button data-theme="gray"><i style="background:#CACAC8"></i>浅灰 2U</button>
-          <button data-theme="orange"><i style="background:#FF5A14"></i>浅灰橙</button>
+          <button data-theme="sage" class="active" title="Vanguard"><i style="background:#C5EB2B"></i>先锋绿</button>
+          <button data-theme="dark" title="Night Ops"><i style="background:#171C13"></i>暗夜绿</button>
+          <button data-theme="ndark" title="Obsidian"><i style="background:#18181B"></i>曜石黑</button>
+          <button data-theme="light" title="Paper"><i style="background:#F2F3F5"></i>素纸白</button>
+          <button data-theme="purple" title="Nebula"><i style="background:#B88AFF"></i>星云紫</button>
+          <button data-theme="gray" title="Titanium"><i style="background:#CACAC8"></i>钛灰绿</button>
+          <button data-theme="orange" title="Signal"><i style="background:#FF5A14"></i>信号橙</button>
         </div>
         <button class="g-btn g-btn-accent" id="changelogBtn" title="查看 v6.0 与 v5.2 详细改进说明">v6.0 改进说明</button>
         <input class="g-search" id="searchInput" type="search" placeholder="搜索界面名 / key（如 map, lora, 聊天）...">
@@ -823,16 +823,16 @@
           <div class="cl-sec">
             <h3 class="cl-sec-title">1. 核心色彩系统与 5 套主题配色（Hex / RGB565）</h3>
             <div class="cl-swatches">
-              <span class="cl-sw"><i style="background:#C5EB2B"></i>先锋绿 · 暖灰绿 <code>#B8BEB0 / #C5EB2B</code></span>
-              <span class="cl-sw"><i style="background:#0B0E09"></i>深色 · 暗夜黑绿 <code>#0B0E09 / #171C13</code></span>
-              <span class="cl-sw"><i style="background:#18181B"></i>中性深色 · 无彩深黑 <code>#0A0A0B / #18181B / #FFFFFF</code></span>
-              <span class="cl-sw"><i style="background:#F2F3F5"></i>中性浅色 · 无彩极简
+              <span class="cl-sw"><i style="background:#C5EB2B"></i>先锋绿 · Vanguard <code>#B8BEB0 / #C5EB2B</code></span>
+              <span class="cl-sw"><i style="background:#0B0E09"></i>暗夜绿 · Night Ops <code>#0B0E09 / #171C13</code></span>
+              <span class="cl-sw"><i style="background:#18181B"></i>曜石黑 · Obsidian <code>#0A0A0B / #18181B / #FFFFFF</code></span>
+              <span class="cl-sw"><i style="background:#F2F3F5"></i>素纸白 · Paper
                 <code>#F2F3F5 / #FFFFFF / #111111</code></span>
-              <span class="cl-sw"><i style="background:#B88AFF"></i>深紫 · 薰衣草紫黑
+              <span class="cl-sw"><i style="background:#B88AFF"></i>星云紫 · Nebula
                 <code>#B88AFF / #0A0A0A / #1A1A1A</code></span>
-              <span class="cl-sw"><i style="background:#CACAC8"></i>浅灰 · Cool Gray 2U
+              <span class="cl-sw"><i style="background:#CACAC8"></i>钛灰绿 · Titanium
                 <code>#CACAC8 · 0xCE59</code></span>
-              <span class="cl-sw"><i style="background:#FF5A14"></i>浅灰橙 · 机身同色
+              <span class="cl-sw"><i style="background:#FF5A14"></i>信号橙 · Signal
                 <code>#D4D6D8 / #FFFFFF / #FF5A14</code></span>
               <span class="cl-sw"><i style="background:#C5EB2B"></i>酸柠檬绿焦点 <code>#C5EB2B · 0xC745</code></span>
               <span class="cl-sw"><i style="background:#4D6B06"></i>暖橄榄绿状态 <code>#4D6B06 · 0x4B40</code></span>
@@ -840,11 +840,11 @@
             </div>
             <div class="cl-grid">
               <div class="cl-card">
-                <h4>7 套配色方案实时切换</h4>
+                <h4>7 套主题配色方案实时切换</h4>
                 <ul>
-                  <li><b>先锋绿（暖灰绿）</b>：v6.0 首发标志配色 <span class="cl-code">#B8BEB0</span> 画布 + 纸白卡片 + 酸绿焦点。</li>
-                  <li><b>深色 / 中性深色 / 中性浅色</b>：覆盖暗夜黑绿、纯无彩深黑与极简纯白三档对比需求。</li>
-                  <li><b>深紫 / 浅灰 2U / 浅灰橙</b>：分别提供无彩边薰衣草紫 <b>#B88AFF</b>、<b>Cool Gray 2U</b> 酸绿，以及专为白灰橙实体机身定制的 <b>浅灰底 #D4D6D8 + 纯白卡 #FFFFFF + 活力橙 #FF5A14</b> 配色。</li>
+                  <li><b>先锋绿（Vanguard）</b>：v6.0 首发标志配色 <span class="cl-code">#B8BEB0</span> 画布 + 纸白卡片 + 酸绿焦点。</li>
+                  <li><b>暗夜绿（Night Ops）/ 曜石黑（Obsidian）/ 素纸白（Paper）</b>：覆盖暗夜黑绿、纯无彩深黑与极简纯白三档对比需求。</li>
+                  <li><b>星云紫（Nebula）/ 钛灰绿（Titanium）/ 信号橙（Signal）</b>：分别提供无彩边薰衣草紫 <b>#B88AFF</b>、<b>Cool Gray 2U</b> 酸绿，以及专为白灰橙实体机身定制的 <b>浅灰底 #D4D6D8 + 纯白卡 #FFFFFF + 活力橙 #FF5A14</b> 配色。</li>
                 </ul>
               </div>
               <div class="cl-card">
