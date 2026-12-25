@@ -2414,7 +2414,7 @@ function vWptNew(){
       + row({ic:'fa-signature',n:'Name',right:esc(S.wName)||'Camp Alpha',chev:1,act:'go:wptName'})
       + row({ic:'fa-icons',n:'Icon',right:S.wIconName||'Flag',chev:1,act:'go:iconPick'})
       + `<div class="row">
-         <i class="fas fa-location-crosshairs li" style="color:var(--t1)"></i>
+         <i class="fas fa-location-crosshairs li" style="color:var(--t2)"></i>
          <div style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
            <span class="nm">Position</span>
            <span class="mt" style="color:${fix?'var(--t2)':'var(--er-tx)'}">${fix?'Current position':'No GPS fix'}</span></div>
@@ -2422,7 +2422,7 @@ function vWptNew(){
               :'<span style="background:var(--er-bg);color:var(--er-tx);padding:1px 6px;border-radius:999px;line-height:14px">NO FIX</span>'}</div>`
       + noteRow51(S.wNote)
       + row({ic:'fa-clock',n:'Expires',right:`${S.wExp} d`,chev:1,act:'go:wptExp'})
-      + `<div class="row" data-act="tgl:wptMng"><i class="fas fa-user-pen li"></i>
+      + `<div class="row" data-act="tgl:wptMng"><i class="fas fa-user-pen li" style="color:var(--t2)"></i>
          <span class="nm" style="flex:1">Allow group edits</span>
          <div class="tgl${S.wMng?'':' off'}"><b></b></div></div></div>`, 4, 'dense');
 }
