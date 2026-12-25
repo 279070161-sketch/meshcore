@@ -661,6 +661,8 @@ i.fas,i.far,i.fab{display:inline-block;line-height:1;font-style:normal;text-alig
 .kb.sm .key{height:22px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px}
 .kr{display:flex;gap:3px;justify-content:center}
 .key{width:29px;height:26px;flex:none;border-radius:var(--r-sm);background:var(--s1);display:flex;align-items:center;justify-content:center;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--t1);cursor:pointer;user-select:none}
+.screen .kb .key[data-key]:not(.bs):not(.sp){letter-spacing:0!important;padding:0 0 3px 3px}
+.screen .kb .key.sp,.screen .kb .key.pri,.screen .kb .key.k4,.screen .kb .key.sh:not(:has(i)){padding:0 0 3px 1px}
 .key:active{background:var(--lime);color:var(--on-lime)}
 .key.xs{width:27px;--icon-size:12;--pixel-font:MeshPixel14;font-size:14px;color:var(--t1)}
 .key.fn{background:var(--ink-bg);color:var(--inv-t1);--icon-size:12;--pixel-font:MeshPixel14;font-size:14px}
